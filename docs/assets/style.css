@@ -78,3 +78,9 @@ html:lang(fr) .utility button{white-space:normal}
 html:lang(fr) nav{column-gap:8px}
 html:lang(fr) .product strong,html:lang(fr) h1,html:lang(fr) h2,html:lang(fr) .entry{overflow-wrap:anywhere}
 @media(max-width:780px){.previewbar{gap:.45rem;font-size:1rem}.previewbar span{flex:1;text-align:left}.previewbar a{padding:.55rem}.utility .wrap{flex-wrap:wrap}html:lang(fr) .utility button{font-size:.96rem}}
+
+.inquiry{scroll-margin-top:7rem;margin:2rem 0}.inquiry fieldset{border:0;padding:0;min-width:0;margin:0}
+.inquiry legend{margin-bottom:1rem}.inquiry label{display:block;font-weight:700}
+.inquiry input,.inquiry textarea,.inquiry select{display:block;box-sizing:border-box;background:white;color:#183c31;border:1px solid #64776f;width:100%;font:inherit;font-weight:400;font-size:1rem;padding:.75rem;border-radius:5px;margin:.35rem 0 1rem}
+.inquiry button{padding:.85rem 1.4rem;background:#174936;color:white;border-radius:5px;font-weight:700}
+.inquiry :disabled{cursor:not-allowed}.inquiry button:disabled{background:#586760}.inquiry .pending{padding:.85rem;background:#fcf1d8;border-left:4px solid #926022}
