@@ -84,3 +84,33 @@ html:lang(fr) .product strong,html:lang(fr) h1,html:lang(fr) h2,html:lang(fr) .e
 .inquiry input,.inquiry textarea,.inquiry select{display:block;box-sizing:border-box;background:white;color:#183c31;border:1px solid #64776f;width:100%;font:inherit;font-weight:400;font-size:1rem;padding:.75rem;border-radius:5px;margin:.35rem 0 1rem}
 .inquiry button{padding:.85rem 1.4rem;background:#174936;color:white;border-radius:5px;font-weight:700}
 .inquiry :disabled{cursor:not-allowed}.inquiry button:disabled{background:#586760}.inquiry .pending{padding:.85rem;background:#fcf1d8;border-left:4px solid #926022}
+
+/* Direct links to the bilingual contact forms */
+.reach-actions,.intro.shop-contact{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.reach-actions{margin:1.2rem 0 1.6rem}
+.intro.shop-contact{padding:18px 0;gap:12px 24px}
+.intro.shop-contact p{flex:1 1 28rem;margin:0}
+.bar a.reach,.prose a.reach,.intro a.reach{
+ display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+ color:white;background:#174b39;border-radius:6px;min-height:48px;padding:.65em 1em;
+ text-decoration:none;text-align:center;font:bold 1.08rem/1.3 Arial,sans-serif}
+a.reach:before{content:"";display:block;width:1.15em;height:.83em;flex:none;box-sizing:border-box;border:2px solid;border-radius:3px;
+ background:linear-gradient(34deg,transparent 45%,currentColor 46% 56%,transparent 57%) left top/51% 76% no-repeat,linear-gradient(-34deg,transparent 45%,currentColor 46% 56%,transparent 57%) right top/51% 76% no-repeat}
+.bar a.reach{background:#ffe1a7;color:#133d30;min-height:44px;font-size:1em;padding:.5em .75em;margin:5px 0}
+.bar a.reach:hover,.prose a.reach:hover,.intro a.reach:hover{background:#873a1f;color:white;text-decoration:underline;text-underline-offset:3px}
+.bar a.reach:hover{background:white;color:#133d30}
+.bar a.compact-contact{display:none}
+@media(min-width:1101px){nav#nav{width:min(96%,1320px);font-size:1rem;column-gap:6px}}
+@media(max-width:1240px){
+ .bar:has(.compact-contact){display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;padding-right:4%}
+ .bar #toggle{display:block;padding:12px 4%}
+ .bar #nav{display:none;flex-basis:100%;padding:0 4%}
+ .bar #nav.open{display:block}
+ .bar #nav .drop{position:static;min-width:0}
+ .bar #nav>a,.bar #nav button{padding:12px 0}
+ .bar #nav a.reach{display:none}
+ .bar a.compact-contact{display:inline-flex;font-size:1rem}
+}
+@media(min-width:1241px){.large #nav{justify-content:space-between;gap:0 8px}}
+@media(max-width:600px){.reach-actions a.reach,.intro a.reach{width:100%}}
+@media(max-width:380px){.bar a.compact-contact{padding:6px 9px}.bar a.compact-contact:before{display:none}}

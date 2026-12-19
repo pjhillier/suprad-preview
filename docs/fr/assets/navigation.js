@@ -89,3 +89,16 @@ function syncLanguageLink(){
 }
 syncLanguageLink()
 window.addEventListener('hashchange',syncLanguageLink)
+
+// Keep the regular navigation and the compact menu linked to the same contact page.
+{
+ const link=document.createElement('a');
+ link.className='reach';
+ link.href=document.body.dataset.root+'association/contact/index.html';
+ link.textContent='Nous joindre';
+ if(location.pathname.replace(/index[.]html$/,'')===link.pathname.replace(/index[.]html$/,'')) link.setAttribute('aria-current','page');
+ nav.append(link);
+ const mobile=link.cloneNode(true);
+ mobile.classList.add('compact-contact');
+ toggle.after(mobile);
+}
