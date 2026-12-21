@@ -1,0 +1,341 @@
+<!doctype html><html lang="en-CA"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'"><title>SUPRAD Oldtimers | Admin Interface · Review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#172f2b;font:17px/1.48 system-ui,sans-serif;--pine:#0e463b;--line:#d8ded8;--muted:#51665f;--gold:#ffda8f}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);background:white;padding:10px 16px;min-height:46px;font-size:16px;line-height:1.3;border-radius:9px;font-weight:600;text-decoration:none}button:hover,.btn:hover{background:#edf4ef;border-color:#649487}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #dd892f;outline-offset:2px}svg{width:21px;height:21px;flex:none;vertical-align:middle}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2}h1{font:600 clamp(32px,3vw,46px)/1.14 Georgia,serif;letter-spacing:-1px}h2{font-size:23px}h3{font-size:19px}small,.small{font-size:15px;color:var(--muted)}.row,.between,.group{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.group,.between{flex-wrap:wrap}.ghost{background:none;border-color:transparent}.green{background:var(--pine);color:white;border-color:transparent}.green:hover{background:#215f50}.gold{background:var(--gold);border-color:transparent;color:#152f26}.gold:hover{background:#ffebbf}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.7px;font-weight:750;color:var(--muted)}
+#rail{width:267px;background:#103b34;position:fixed;inset:0 auto 0 0;overflow:auto;color:white;padding:24px 16px;display:flex;flex-direction:column;gap:5px}.brand{padding:0 7px 22px;border-bottom:1px solid #ffffff30}.brand img{width:53px;border-radius:5px}.brand strong{font:700 24px Georgia;letter-spacing:1px}.brand span{display:block;font-size:14px;color:#dfebe5}.railgroup{margin:17px 13px 5px;color:#aed0c3}#rail button{background:transparent;border:0;color:#eef5f2;justify-content:flex-start;font-weight:500;font-size:16px;padding:10px 13px;gap:13px;text-align:left}#rail button:hover{background:#245749}#rail button.active{background:#f4d695;color:#193b33;font-weight:700}.railfoot{margin-top:auto;padding-top:20px;display:grid}.railfoot button{width:100%}#app{margin-left:267px}.top{background:white;border-bottom:1px solid var(--line);padding:14px 3.5%}.top .demo{background:#fff3d9;border:1px solid #ebd5a7;color:#734313;padding:5px 10px;letter-spacing:1px;border-radius:6px;font-size:12px;font-weight:750}.top select{max-width:240px;width:auto;font-size:16px;padding:8px 10px}.mobile{display:none}main{width:93%;max-width:1330px;margin:28px auto 65px}.hero{position:relative;background:#163e34;isolation:isolate;color:white;overflow:hidden;border-radius:16px;min-height:228px;display:flex;align-items:center;padding:32px 3.5%}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 51%;z-index:-2}.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#082d2aeF 0%,#082d2aba 32%,transparent 78%);z-index:-1}.hero .eyebrow{color:#ffdfa2}.hero h1{margin:9px 0 22px}.hero .caption{position:absolute;right:15px;bottom:14px;border-radius:20px;font-size:13px;background:#0d2e2ccb;padding:6px 13px}.section{margin:26px 0 14px}.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.actions button{justify-content:flex-start;padding:18px;text-align:left;gap:13px;box-shadow:0 2px 4px #12351e08}.tile{width:46px;height:46px;display:grid;place-items:center;background:#e3f0e8;color:#185846;border-radius:10px;flex:none}.actions button:nth-child(2) .tile{background:#f9edd7;color:#89541d}.actions button:nth-child(3) .tile{background:#e8eef7;color:#325677}.actions button>svg{margin-left:auto;width:17px}.box{border-radius:13px;border:1px solid var(--line);background:white;overflow:hidden}.listrow{display:grid;align-items:center;gap:15px;grid-template-columns:minmax(0,1fr) 140px 100px 92px;padding:15px 20px;border-bottom:1px solid #e4e9e4}.listrow:last-child{border:0}.listrow.head{padding-block:11px;background:#edf1ec}.listrow strong{display:block;overflow-wrap:anywhere}.pill{padding:5px 10px;border-radius:17px;font-weight:650;font-size:14px;color:#20593e;background:#e4f3e8;display:inline-block}.draft{color:#844915;background:#fff1d4}.muted{color:var(--muted)}.tip{padding:16px;background:#eaf1ed;color:#21483e;font-size:16px;border-radius:10px;margin-block:16px}.heading{margin:18px 0 24px}input,select,textarea{display:block;background:#fff;border:1px solid #a6b6af;border-radius:7px;padding:10px 12px;min-width:0;width:100%;min-height:46px}label{display:block;font-size:16px;font-weight:650;margin-bottom:16px}label input,label select,label textarea{margin-top:5px;font-weight:400;font-size:17px}textarea{min-height:148px;resize:vertical}.search{max-width:400px}.pad{padding:22px}.empty{padding:28px;text-align:center}.tab{display:flex;gap:5px;padding:4px;background:#e9efeb;border-radius:10px;width:fit-content}.tab button{border:0;min-height:39px;background:none}.tab button.on{background:white;box-shadow:0 1px 4px #0002}.cols{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:24px}.cols>*{min-width:0}.preview{position:sticky;top:18px}.sample{background:#fffcf4;overflow-wrap:anywhere}.sample h2{font:600 28px Georgia,serif;color:#163f32;margin:12px 0}.sample p{white-space:pre-wrap}.sample img{max-height:230px;object-fit:contain;width:100%;margin-block:12px}.sample .mini{position:relative;background:#163f32;color:white}.mini img{display:block;object-fit:cover;width:100%;height:125px;margin:0}.mini b{display:block;padding:12px 20px;font:600 19px Georgia}.sample a{color:var(--pine);font-weight:700}.line{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}.bottom{position:sticky;bottom:0;padding:15px;background:#fff;border:1px solid var(--line);box-shadow:0 -3px 20px #0001;margin-top:16px;border-radius:10px;z-index:2}.error{color:#9a2a11;font-weight:650}#note{position:fixed;bottom:20px;right:20px;max-width:90vw;background:#134338;color:white;border-radius:12px;box-shadow:0 2px 16px #0002;z-index:8}#note:not(:empty){padding:17px 20px}dialog{width:min(92%,620px);color:inherit;border:none;border-radius:16px;padding:26px}dialog::backdrop{background:#0a2825a1}dialog p,dialog li{margin:13px 0}dialog button{margin:4px}#shade{display:none}button svg{pointer-events:none}input[type=file]{font-size:15px;padding:9px}input::file-selector-button{padding:8px;border:0;border-radius:5px;background:#e4f0e8;color:#174638;font-weight:650}.files{margin:12px 0;overflow-wrap:anywhere}.files button{margin:4px}.public{max-width:850px;margin:auto}.public .sample{margin-bottom:20px}.public .sample .mini{display:none}
+@media(max-width:1170px){.actions button{padding:12px;gap:8px}.actions button>svg{display:none}.top .small{display:none}.listrow{grid-template-columns:minmax(0,1fr) 105px 80px 82px;gap:8px;padding:12px}.cols{gap:12px}}
+@media(max-width:1010px){#rail{display:none}#app{margin:0}.mobile{display:inline-flex}body.menu #rail{display:flex;z-index:6}body.menu #shade{display:block;position:fixed;inset:0;background:#091e1990;z-index:5}.top .ghost{display:none}}
+@media(max-width:760px){.cols,.actions{grid-template-columns:1fr}.hero .caption,.listrow.head{display:none}.hero{min-height:205px}.hero:before{background:#072e29a8}.listrow{grid-template-columns:1fr auto auto}.listrow>div:first-child{grid-column:1/-1}.listrow>div:last-child{text-align:right}.top .demo{display:none}.top{gap:4px}.top select{max-width:190px}.preview{position:static}.bottom{position:static}.pad{padding:16px}.actions button>svg{display:block}.search{max-width:none}.heading h1{font-size:32px}.top .row{gap:4px}main{margin-top:18px}.bottom button{flex:1}.bottom .group{width:100%}.top button{padding:8px}.hero{padding:20px}.actions{gap:8px}.hero h1{font-size:32px}.tile{width:40px;height:40px}}
+#preview [contenteditable]{outline:2px dashed #739786;outline-offset:4px;margin:18px 4px;cursor:text;min-height:32px}
+#preview [contenteditable]:focus{outline:3px solid #ad610d;background:#fff}
+#preview [contenteditable]:empty:before{content:attr(data-placeholder);color:#64736c}
+@media(max-width:760px){.top .demo{display:inline-block;font-size:10px;padding:4px}.top .row select{max-width:162px}}
+@media(max-width:364px){.top .demo{display:none}}
+#storage{color:#485f53;font-size:15px}#review strong,#review small{overflow-wrap:anywhere}.listrow .row>div{min-width:0}.infoline{display:flex;gap:10px;flex-wrap:wrap}.preview{max-height:calc(100vh - 125px);overflow:auto;border-radius:10px}.listrow .tile{width:39px;height:40px}.bottom .error:empty{display:none}.bottom{gap:6px}.top{gap:5px}
+@media(max-width:760px){.preview{max-height:none}.section h2{font-size:21px}.bar{flex-wrap:wrap}}@media(max-width:1150px){#storage{display:none}}
+.work{margin-top:14px;gap:10px}.work button{font-size:15px;min-height:42px;background:#e7eee8;border:0;color:#214d43}.work button:hover{background:#cbdfd3}.work button:last-child{margin-left:auto}
+#note{pointer-events:none;bottom:105px}.listrow .row>div{overflow-wrap:anywhere}.hero h1{font-weight:500}
+@media(max-width:760px){.work button:last-child{margin-left:0}.work{gap:6px}.work button{padding:8px 10px}.top .demo{font-size:0}.top .demo:after{content:'DEMO';font-size:10px}}
+@media(max-width:760px){.top{display:grid;grid-template-columns:auto minmax(0,1fr)}.top .row:last-child{justify-content:flex-end}.top .demo{display:none}.top #role{width:100%;max-width:240px;font-size:16px;min-width:0}.hero{min-height:182px}.hero img{object-position:61% center}.hero:before{background:linear-gradient(90deg,#082d2af7,#082d2a44)}.top button,button,input,select,textarea{touch-action:manipulation}#rail{width:min(295px,88vw);padding-bottom:55px}.hero h1{font-size:33px}.bottom{padding-bottom:calc(14px + env(safe-area-inset-bottom))}.top #storage{display:none}main{margin-bottom:65px}.listrow>div:first-child{min-width:0}#preview [contenteditable]{-webkit-user-select:text;user-select:text}} .reviewlinks{display:flex;align-items:center;flex-wrap:wrap;gap:14px;background:#e5efe9;padding:18px;border-radius:12px;margin-top:18px}.reviewlinks div{flex:1 1 240px}.reviewlinks a{background:#15443c;color:white;border-radius:7px;text-decoration:none;padding:12px 18px;font-weight:650}.reviewlinks a:hover{background:#265f54}</style></head>
+<body><div id="shade"></div><aside id="rail"></aside><div id="app"><div class="top between" id="top"></div><main id="main"><div class="hero"><img src="winter.webp" alt=""><div><div class="eyebrow">SUPRAD Oldtimers Association</div><h1>Admin Interface</h1></div></div>
+<div class="section"><h2>Admin Interface</h2></div>
+<p class="tip">If the interactive dashboard doesn't appear, open this link in Safari with JavaScript enabled. You can still review the sample tasks below.</p>
+<div class="box pad"><h3>Website manager</h3><p>Update the welcome page in English and French. Save a draft before publishing in the demo.</p><hr><h3>Archive editor</h3><p>Review fictional remembrance notices and check spreadsheet rows for duplicate names and dates.</p></div></main></div><dialog id="pop"></dialog><div id="note" role="status"></div>
+<script>
+const icons={"newspaper": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-newspaper\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 18h-5\" />\n  <path d=\"M18 14h-8\" />\n  <path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2\" />\n  <rect width=\"8\" height=\"4\" x=\"10\" y=\"6\" rx=\"1\" />\n</svg>\n", "calendar-days": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-calendar-days\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 2v3\" />\n  <path d=\"M16 2v3\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n  <path d=\"M8 13h.01\" />\n  <path d=\"M12 13h.01\" />\n  <path d=\"M16 13h.01\" />\n  <path d=\"M8 17h.01\" />\n  <path d=\"M12 17h.01\" />\n  <path d=\"M16 17h.01\" />\n</svg>\n", "panels-top-left": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-panels-top-left\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n  <path d=\"M9 21V9\" />\n</svg>\n", "images": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-images\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16\" />\n  <path d=\"M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2\" />\n  <circle cx=\"13\" cy=\"7\" r=\"1\" fill=\"currentColor\" />\n  <rect x=\"8\" y=\"2\" width=\"14\" height=\"14\" rx=\"2\" />\n</svg>\n", "book-open": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-book-open\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 5v16\" />\n  <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />\n</svg>\n", "files": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-files\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\" />\n  <path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\" />\n  <path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\" />\n</svg>\n", "flower-2": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-flower-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\" />\n  <circle cx=\"12\" cy=\"8\" r=\"2\" />\n  <path d=\"M12 10v12\" />\n  <path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5\" />\n  <path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5\" />\n</svg>\n", "shopping-bag": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-shopping-bag\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 10a4 4 0 0 1-8 0\" />\n  <path d=\"M3.103 6.034h17.794\" />\n  <path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\" />\n</svg>\n", "layout-dashboard": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-layout-dashboard\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" />\n  <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" />\n  <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" />\n  <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />\n</svg>\n", "folders": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-folders\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z\" />\n  <path d=\"M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1\" />\n</svg>\n", "sun-snow": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-sun-snow\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 21v-1\" />\n  <path d=\"M10 4V3\" />\n  <path d=\"M10 9a3 3 0 0 0 0 6\" />\n  <path d=\"m14 20 1.25-2.5L18 18\" />\n  <path d=\"m14 4 1.25 2.5L18 6\" />\n  <path d=\"m17 21-3-6 1.5-3H22\" />\n  <path d=\"m17 3-3 6 1.5 3\" />\n  <path d=\"M2 12h1\" />\n  <path d=\"m20 10-1.5 2 1.5 2\" />\n  <path d=\"m3.64 18.36.7-.7\" />\n  <path d=\"m4.34 6.34-.7-.7\" />\n</svg>\n", "history": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-history\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n  <path d=\"M12 7v5l4 2\" />\n</svg>\n", "circle-help": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-circle-question-mark\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" />\n  <path d=\"M12 17h.01\" />\n</svg>\n", "rotate-ccw": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-rotate-ccw\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n</svg>\n", "menu": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-menu\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 5h16\" />\n  <path d=\"M4 12h16\" />\n  <path d=\"M4 19h16\" />\n</svg>\n", "eye": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-eye\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n</svg>\n", "plus": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-plus\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />\n</svg>\n", "file-up": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-file-up\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" />\n  <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" />\n  <path d=\"M12 12v6\" />\n  <path d=\"m15 15-3-3-3 3\" />\n</svg>\n", "search": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-search\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m21 21-4.34-4.34\" />\n  <circle cx=\"11\" cy=\"11\" r=\"8\" />\n</svg>\n", "arrow-up-right": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-arrow-up-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M7 7h10v10\" />\n  <path d=\"M7 17 17 7\" />\n</svg>\n", "arrow-right": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-arrow-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 12h14\" />\n  <path d=\"m12 5 7 7-7 7\" />\n</svg>\n", "pencil": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-pencil\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" />\n  <path d=\"m15 5 4 4\" />\n</svg>\n", "x": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />\n</svg>\n", "check": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 6 9 17l-5-5\" />\n</svg>\n", "arrow-left": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-arrow-left\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m12 19-7-7 7-7\" />\n  <path d=\"M19 12H5\" />\n</svg>\n", "undo-2": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-undo-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M9 14 4 9l5-5\" />\n  <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\" />\n</svg>\n", "save": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-save\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" />\n  <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" />\n  <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />\n</svg>\n", "table-2": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-table-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 9h18\" />\n  <path d=\"M9 3v18\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n</svg>\n", "download": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-download\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 15V3\" />\n  <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n  <path d=\"m7 10 5 5 5-5\" />\n</svg>\n", "archive": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-archive\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\" />\n  <path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\" />\n  <path d=\"M10 12h4\" />\n</svg>\n", "file-pen-line": "<svg aria-hidden=\"true\"\n  class=\"lucide lucide-file-pen-line\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\" />\n  <path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\" />\n  <path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\" />\n  <path d=\"M8 18h1\" />\n</svg>\n"},assets={"crest": "crest.jpg", "winter": "winter.webp", "summer": "summer.webp", "autumn": "autumn.webp", "spring": "spring.webp"};
+const $=s=>document.querySelector(s),I=i=>icons[i]||'',esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),B=(a,t,i='',c='')=>'<button type="button" class="'+c+'" data-do="'+a+'">'+I(i)+t+'</button>';
+const kinds={
+news:['News','newspaper','Announcement','Actualités'],event:['Events','calendar-days','Event','Activités'],page:['Website pages','panels-top-left','Page','Pages'],photo:['Photo albums','images','Photo album','Albums photos'],letter:['Newsletters','book-open','Newsletter','Bulletins'],doc:['Documents','files','Document','Documents'],memory:['In Remembrance','flower-2','Remembrance notice','En souvenir']};
+const roles={'Website manager':['Website manager','news','letter','photo','event','page','doc','memory'],'Archive editor':['Archive editor','memory']};
+const months=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'],seasons=['winter','spring','summer','autumn'];
+let role='Website manager',view='home',records=[],ed=null,lang='en',publicLang='en',season=months[new Date().getMonth()],serial=0,historyLog=[],statusFilter='',query='',timer,attachments=[],dirty=false;
+function seed(){
+ serial=0;historyLog=[];records=[];
+ function add(kind,en,fr,body,translation,date,extra={}){
+ records.push({id:++serial,kind,en,fr,body,translation,date,status:'Published',by:kind==='memory'?'Archive editor':kind==='shop'?'Shop manager':'Website manager',...extra})}
+ add('news','January Gaggle at the Legion','Rencontre de janvier à la Légion','Join us for coffee at 10 a.m. Bring a story or a photo to share.','Venez prendre un café à 10 h. Apportez une photo ou une anecdote à partager.','2027-01-12',{status:'Draft'});
+ add('letter','Winter newsletter','Bulletin d’hiver','Reunion plans, news from the Association and memories of Leitrim.','Projets de retrouvailles, nouvelles de l’Association et souvenirs de Leitrim.','2026-12-10',{status:'Draft'});
+ add('photo','Autumn gathering at Leitrim','Rencontre d’automne à Leitrim','A look back at our October gathering.','Retour sur notre rencontre d’octobre.','2026-10-13',{photo:'autumn',category:'Gaggles'});
+ add('event','Annual reunion','Retrouvailles annuelles','Coffee and registration begin at 9 a.m.','Café et inscription dès 9 h.','2027-06-18',{venue:'Ottawa'});
+ add('page','Welcome to SUPRAD','Bienvenue à SUPRAD','Welcome to the SUPRAD Oldtimers Association. Find old friends, explore our history and join us at the next gathering.','Bienvenue à l’Association des anciens de SUPRAD. Retrouvez vos amis, découvrez notre histoire et participez à notre prochaine rencontre.','2026-09-05');
+ add('doc','Reunion minutes','Procès-verbal des retrouvailles','Upload the approved minutes for the document library.','','2026-06-21',{status:'Draft',category:'Reunions'});
+ add('memory','Sample entry 01','Fiche 01','A fictional entry for testing. Service at Leitrim and lasting friendships with former colleagues.','Exemple fictif. Service à Leitrim et amitiés durables entre collègues.','2026-09-23',{rank:'Cpl',year:'2026–27',station:'Leitrim',archive:'Yes'});
+ add('memory','Sample entry 02','Fiche 02','Fictional archive record. Add a short tribute here.','Fiche fictive. Ajoutez un court hommage ici.','2025-09-10',{year:'2025–26',archive:'Yes',station:'Alert'});
+}
+const exampleCSV='Name,Date,Rank,Station,English,French\r\n"Sample entry, 03",2026-05-17,Sgt,Leitrim,"Service at Leitrim, Ottawa.","Service à Leitrim, à Ottawa."\r\nSample entry 04,2026-08-12,Cpl,Alert,Remembered by friends.,En souvenir de notre collègue.\r\nSample entry 01,2026-09-23,Cpl,Leitrim,,\r\nMissing Date,,Cpl,Alert,,';
+const fold=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
+const yearOf=date=>{let [y,m]=date.split('-').map(Number);if(m<6)y--;return y+'–'+String(y+1).slice(-2)};
+let batch=[],db=null,retain=false,version=0,loading=false;
+function storageLabel(){return retain?'Saved in this browser':'Session only'}
+function writeState(){
+ if(!db||!retain)return;
+ const stamp=++version;
+ try{
+ let tx=db.transaction('demo','readwrite');
+ tx.objectStore('demo').put({records,historyLog,serial,season},'v2');
+ tx.onabort=()=>{if(version===stamp)storageError()};
+ }catch{storageError()}
+}
+function storageError(){
+ retain=false;toast('Browser save failed. Keep this tab open.');if($('#storage'))$('#storage').textContent='Save failed'
+}
+function init(){
+ seed();
+ let started=false;
+ function done(){if(started)return;started=true;render()}
+ setTimeout(done,1600);
+ try{
+ const open=indexedDB.open('SUPRAD-mobile-v2-'+location.pathname,1);
+ open.onupgradeneeded=()=>open.result.createObjectStore('demo');
+ open.onerror=done;open.onblocked=done;
+ open.onsuccess=()=>{if(started){open.result.close();return}db=open.result;const req=db.transaction('demo').objectStore('demo').get('v2');req.onerror=done;
+ req.onsuccess=()=>{if(started)return;const v=req.result;if(v){records=v.records;historyLog=v.historyLog;serial=v.serial;season=v.season;retain=true}done()}}
+ }catch{done()}
+}
+function keep(){
+ modal('Keep changes on this device?', '<p>This practice version starts in session mode. You can keep saved entries, revisions and sample attachments in this browser profile. Unsaved typing is excluded.</p><p>Use fictional data only. To resume, open this same file in the same browser and location. Anyone using this browser profile may see saved records. Clearing browser data or changing browsers can remove access. Reset demo deletes the saved copy.</p>'+(db?B('retain',retain?'Remove saved copy':'Save in this browser','save','green'):'<p class="error">Local storage is unavailable. Use a regular browser window to try again.</p>'))
+}
+function clearLocal(){
+ version++;retain=false;
+ if(db){let t=db.transaction('demo','readwrite');t.objectStore('demo').clear();t.onabort=()=>toast('Unable to clear saved copy. Check browser settings.')}
+}
+function parseCSV(t){
+ t=t.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+ let rows=[],r=[],s='',quoted=false;
+ for(let i=0;i<=t.length;i++){
+ let c=t[i]??'\n';
+ if(c==='"'){if(quoted&&t[i+1]==='"'){s+='"';i++}else quoted=!quoted}
+ else if(!quoted&&(c===','||c==='\n')){r.push(s.trim());s='';if(c==='\n'){if(r.some(Boolean))rows.push(r);r=[]}}
+ else s+=c
+ }
+ if(quoted)throw Error('Check the quotation marks in your file.');
+ if(rows.length<2||rows.length>501)throw Error('Choose a file with a header row and 1 to 500 entries.');
+ const header=rows.shift().map(fold);
+ if(!header.includes('name')||!header.includes('date')||new Set(header).size!==header.length)throw Error('Use unique column headings including Name and Date. See the sample CSV.');
+ const seen=new Set(records.filter(x=>x.kind==='memory').map(x=>fold(x.en)+'|'+x.date));
+ return rows.map((row,i)=>{
+ let get=k=>row[header.indexOf(k)]||'',en=get('name'),date=get('date'),key=fold(en)+'|'+date;
+ let problem=row.length!==header.length?'Column count':!en?'Missing name':!/^\d{4}-\d{2}-\d{2}$/.test(date)||isNaN(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date?'Check date':seen.has(key)?'Duplicate':'';
+ if(!problem)seen.add(key);
+ return {line:i+2,problem,record:{en,fr:en,kind:'memory',date,year:problem?'':yearOf(date),rank:get('rank'),station:get('station'),body:get('english'),translation:get('french'),archive:'Yes',status:'Draft',by:role}}
+ })
+}
+function importUI(){
+ if(!can('memory')||!leave())return;
+ closeMenu();view='import';batch=[];
+ render()
+}
+function importer(){
+ $('main').innerHTML='<div class="between heading"><h1>Import remembrance records</h1>'+B('go:memory','Back to notices','arrow-left')+'</div><div class="box pad"><h2>1. Choose a spreadsheet export</h2><p style="margin:12px 0">Try the four fictional rows first. For your own test, save a copy as a UTF-8 CSV with Name and Date (YYYY-MM-DD). Optional columns include Rank, Station, English and French.</p><div class="group">'+B('sample','Try sample rows','table-2','green')+B('template','Download sample CSV','download')+'</div><label class="line">Choose a CSV file<input type="file" id="csv" accept=".csv,text/csv"></label><p class="small">Maximum 500 rows and 2 MB. A matching name and date is treated as a possible duplicate and skipped.</p></div><div id="review" aria-live="polite"></div>';
+ $('#csv').onchange=async e=>{let f=e.target.files[0];if(!f)return;batch=[];if(f.size>2000000){$('#review').textContent='Choose a smaller file.';return}try{let raw=await f.text();if($('#csv')===e.target)review(raw)}catch{toast('Could not read the selected file.')}}
+}
+function review(text){
+ try{batch=parseCSV(text)}catch(e){batch=[];$('#review').innerHTML='<p class="tip error">'+esc(e.message)+'</p>';return}
+ const n=batch.filter(x=>!x.problem).length;
+ $('#review').innerHTML='<div class="section between"><h2>2. Review before importing</h2><b>'+n+' ready · '+(batch.length-n)+' skipped</b></div><div class="box">'+batch.map(({record:r,line,problem})=>'<div class="between pad line"><div><strong>'+line+'. '+esc(r.en||'Unnamed')+'</strong><br><small>'+esc([r.date,r.station,r.rank,r.year].filter(Boolean).join(' · '))+'</small></div><span class="pill '+(problem?'draft':'')+'">'+(problem||'Ready')+'</span></div>').join('')+'</div><div class="bottom between"><small>Imported rows stay in drafts until reviewed.</small>'+(n?B('importNow','Import '+n+' as drafts','file-up','green'):'')+'</div>'
+}
+function importNow(){
+ if(!can('memory'))return;
+ let rows=batch.filter(x=>!x.problem);
+ if(!rows.length)return;
+ for(let {record:r} of rows){
+ r.id=++serial;records.unshift(r);historyLog.unshift({after:r,action:'Imported draft',time:new Date().toLocaleString()})
+ }
+ batch=[];writeState();go('memory');toast(rows.length+' records imported for review')
+}
+function fileUpload(el,doc){
+ const f=el.files[0];if(!f)return;
+ const reject=m=>{toast(m);el.value=''};
+ if(f.size>12*1024*1024)return reject('Please use a sample file smaller than 12 MB.');
+ if(!(doc?f.type==='application/pdf':['image/png','image/jpeg','image/webp'].includes(f.type)))return reject('Choose a supported file.');
+ const entry=ed,reader=new FileReader();loading=true;
+ reader.onload=()=>{loading=false;if(ed!==entry)return;
+ const data=reader.result;
+ if(doc&&!data.startsWith('data:application/pdf;base64,JVBERi0'))return reject('Choose a valid PDF.');
+ ed[doc?'file':'photo']=data;ed.filename=f.name;dirty=true;update()};
+ reader.onerror=()=>{loading=false;toast('Could not open this file.')};reader.readAsDataURL(f)
+}
+function guide(){modal('Your first five minutes','<p>Select a role at the top of the dashboard. This is a simulation with fictional content. No sign-in or server is involved.</p><ol><li><b>Website manager</b> · Open Edit welcome page, click inside the page preview and change the heading. Try the French tab and preview both versions.</li><li>Save a draft. Sample site still shows the previous edition. Publish in demo to replace it. Restore the previous version under Revision history.</li><li>Open the Winter newsletter draft. Attach a sample PDF and publish. Look in both Newsletters and Documents.</li><li><b>Archive editor</b> · Import the sample spreadsheet and review the flagged records. Search all years in In Remembrance.</li></ol><p>Use sample data only. Saved changes last until reload unless you enable browser storage. No changes reach the Association website.</p>'+B('storage','Storage options','save'))}
+function styleControls(){
+ return '<div class="line"><h3>Page layout</h3><p class="small">Both languages share the same layout.</p><br>'+input('layout','Photo position','select',['Above text','Below text','Hide photo'])+input('align','Heading alignment','select',['Left','Centre'])+input('textSize','Body text','select',['Standard','Large'])+'</div>'
+}
+
+const allowed=()=>roles[role].slice(1), can=k=>allowed().includes(k), visible=()=>records.filter(r=>can(r.kind)),tr=(en,fr,l=lang)=>l==='en'?en:fr;
+function toast(t){clearTimeout(timer);$('#note').textContent=t;timer=setTimeout(()=>$('#note').textContent='',3200)}
+function modal(title,html){let d=$('#pop');d.innerHTML='<div class="between"><h2>'+title+'</h2>'+B('close','Close','x','ghost')+'</div>'+html;d.showModal()}
+function leave(){if(dirty&&!confirm('Discard your unsaved edits?'))return false;dirty=false;ed=null;return true}
+function closeMenu(){document.body.classList.remove('menu')}
+function go(v){if(!leave())return;view=v;query='';statusFilter='';render()}
+function render(){
+ $('#note').textContent='';closeMenu();window.scrollTo(0,0);
+ const item=(k,t,i)=>B('go:'+k,t,i,view===k?'active':'');
+ $('#rail').innerHTML='<div class="brand row"><img src="'+assets.crest+'" alt=""><div><strong>SUPRAD</strong><span>Oldtimers Association</span></div></div><div class="eyebrow railgroup">Workspace</div>'+item('home','Admin Interface','layout-dashboard')+item('all','All my content','folders')+'<div class="eyebrow railgroup">Manage</div>'+allowed().map(k=>item(k,kinds[k][0],kinds[k][1])).join('')+(role==='Website manager'?item('seasons','Seasonal banners','sun-snow'):'')+'<div class="railfoot">'+item('accounts','User accounts','circle-help')+item('changes','Revision history','history')+B('storage','Storage options','save')+B('guide','How to use this demo','circle-help')+B('reset','Reset demo','rotate-ccw')+'</div>';
+ $('#top').innerHTML='<div class="row">'+B('menu','Menu','menu','mobile')+'<span class="demo">PRACTICE MODE</span><button id="storage" class="ghost" data-do="storage">'+I('save')+storageLabel()+'</button></div><div class="row">'+B('go:public','Sample site','eye','ghost')+'<select aria-label="Switch demo role" id="role">'+Object.keys(roles).map(r=>'<option value="'+r+'" '+(role===r?'selected':'')+'>'+roles[r][0]+'</option>').join('')+'</select></div>';
+ $('#role').onchange=e=>{if(!leave()){e.target.value=role;return}role=e.target.value;go('home')};
+ let m=$('main');if(view==='import'){importer();return}
+ if(ed){editor();return}
+ if(view==='public'){site();return}
+ if(view==='accounts'){
+ m.innerHTML='<h1>User accounts</h1><div class="box pad"><h2>My profile</h2><p>After signing in to WordPress, choose User accounts, then Change my password. Set the new password in your profile and select Update Profile.</p><h2>Administrator access</h2><p>Administrators can add a user, choose a role and send a password reset link from the WordPress Users screen. An Editor can prepare and publish updates. An Archive editor submits lists for approval.</p><p class="tip">This review copy does not create accounts or accept passwords.</p></div>';return}
+ if(view==='changes'){m.innerHTML='<h1>Revision history</h1><p class="tip">Restore a previous version of an item you manage. Each change includes the editor and time.</p><div class="box">'+(historyLog.map((h,i)=>can(h.after.kind)?'<div class="between pad"><div><strong>'+esc(h.after.en)+'</strong><br><small>'+h.action+' · '+(Object.hasOwn(roles,h.after.by)?h.after.by:'Volunteer')+' · '+h.time+'</small></div>'+(h.before?B('restore:'+i,'Restore previous','undo-2'):'')+'</div>':'').join('')||'<p class="empty">No edits yet. Save an item to see it here.</p>')+'</div>';return}
+ if(view==='seasons'){m.innerHTML='<h1>Seasonal banners</h1><p class="tip">Choose a banner to preview it on the dashboard and sample pages. The live design changes automatically in March, June, September and December.</p><div class="cols">'+seasons.map(k=>'<div class="box"><img style="width:100%" src="'+assets[k]+'" alt="Leitrim in '+k+'"><div class="between pad"><h3>'+k[0].toUpperCase()+k.slice(1)+'</h3>'+B('season:'+k,k===season?'Selected':'Preview',k===season?'check':'eye')+'</div></div>').join('')+'</div>';return}
+ const home=view==='home',all=view==='all',title=all?'All my content':kinds[view]?.[0];
+ let quick=role==='Website manager'?[['edit:5','Edit welcome page','panels-top-left'],['new:news','Add announcement','newspaper'],['edit:2','Edit newsletter','file-up']]:[['new:memory','Add a notice','plus'],['go:memory','Search archive','search'],['import','Import records','file-up']];
+ let what=home?'<section class="hero"><img src="'+assets[season]+'" alt=""><div><div class="eyebrow">Website administration</div><h1>Admin Interface</h1>'+B('create','Create new','plus','gold')+'</div><span class="caption">CFS Leitrim · '+season+'</span></section><div class="section between"><h2>Quick actions</h2>'+B('guide','Demo guide','circle-help','ghost')+'</div><div class="actions">'+quick.map(([a,s,i])=>'<button data-do="'+a+'"><span class="tile">'+I(i)+'</span>'+s+I('arrow-up-right')+'</button>').join('')+'</div><div class="section between"><h2>Practice content</h2>'+B('go:all','View all','arrow-right','ghost')+'</div>':'<div class="between heading"><h1>'+title+'</h1>'+B(all?'create':'new:'+view,all?'Create new':'Add '+kinds[view][2].toLowerCase(),'plus','green')+'</div>';
+ if(home){
+ what=what.replace('</section>','</section><section class="reviewlinks"><div><strong>Association website</strong><br><small>Review the full site. Practice edits below stay separate.</small></div><a href="../index.html" target="_blank" rel="noopener">English ↗</a><a href="../fr/index.html" target="_blank" rel="noopener">Français ↗</a></section>');
+ const set=visible(),drafts=set.filter(r=>r.status==='Draft').length,missing=set.filter(r=>!r.fr||!r.translation).length;
+ const counts='<div class="group work">'+B('filter:Draft',drafts+(drafts===1?' draft':' drafts'),'file-pen-line')+B('filter:Needs French',missing+(missing===1?' needs French':' need French'),'panels-top-left')+B('import','Import archive','file-up')+'</div>';
+ what=what.replace('<div class="section between"><h2>Practice content',counts+'<div class="section between"><h2>Practice content');
+ }
+ if(view==='doc')what+='<p class="tip">Newsletters appear here automatically. Upload each file only once.</p>';
+ if(view==='memory')what+='<div class="tip between">Search all years by name, station or rank.'+B('import','Import CSV','file-up')+'</div>';
+ m.innerHTML=what+(!home?'<div class="between section"><input class="search" type="search" aria-label="Search content" placeholder="Search '+title.toLowerCase()+'…" id="query"><select style="width:auto" aria-label="Filter by status" id="filter"><option value="">All statuses</option><option>Draft</option><option>Published</option><option>Archived</option><option>Needs French</option></select></div>':'')+'<section id="list" class="box"></section><div class="section between"><small>Sample content only · Nothing is saved online.</small>'+B('go:public','View site preview','eye')+'</div>';
+ if(!home){$('#query').oninput=e=>{query=e.target.value;list()};$('#filter').onchange=e=>{statusFilter=e.target.value;list()}}list()
+}
+function list(){
+ let rows=visible().filter(r=>['all','home',r.kind].includes(view)||view==='doc'&&r.kind==='letter').filter(r=>!statusFilter||(statusFilter==='Needs French'?!r.fr||!r.translation:r.status===statusFilter)).filter(r=>[r.en,r.fr,r.body,r.translation,r.station,r.rank,r.year,r.date,r.category].map(fold).join(' ').includes(fold(query)));
+ if(view==='home')rows=rows.slice(0,5)
+ $('#list').innerHTML='<div class="listrow head eyebrow"><div>Title</div><div>Status</div><div>Language</div><div>Action</div></div>'+(rows.map(r=>'<div class="listrow"><div class="row"><span class="tile">'+I(kinds[r.kind][1])+'</span><div><strong>'+esc(r.en)+'</strong><small>'+kinds[r.kind][2]+' · '+esc(r.year||r.date)+'</small></div></div><div><span class="pill '+(r.status==='Published'?'':'draft')+'">'+r.status+'</span>'+(r.published?'<br><small>Prior version live in demo</small>':'')+'</div><div class="small">'+(r.fr&&r.translation?'EN + FR':'EN only')+'</div><div>'+B('edit:'+r.id,'Edit','pencil')+'</div></div>').join('')||'<p class="empty">No matching items.</p>')
+}
+function start(kind,r){
+ if(!can(kind)||!leave())return;
+ ed=r?{...r}:{kind,en:'',fr:'',body:'',translation:'',date:new Date().toISOString().slice(0,10),stock:'Available',archive:'Yes',category:kind==='photo'?'Gaggles':'General'};
+ lang='en';render()
+}
+function input(key,label,type='text',values=[]){
+ const v=esc(ed[key]);
+ return '<label>'+label+(type==='area'?'<textarea data-field="'+key+'">'+v+'</textarea>':type==='select'?'<select data-field="'+key+'">'+values.map(o=>'<option '+(ed[key]===o?'selected':'')+'>'+o+'</option>').join('')+'</select>':'<input type="'+type+'" data-field="'+key+'" value="'+v+'" '+(type==='number'?'min="0" step="0.01"':'')+'>')+'</label>'
+}
+function tabs(prefix,l){return '<div class="tab">'+['en','fr'].map(k=>B(prefix+':'+k,k==='en'?'English':'Français','',k===l?'on':'')).join('')+'</div>'}
+function editor(){
+ let k=ed.kind,doc=['letter','doc'].includes(k);
+ let extra={event:()=>input('venue','Venue'),photo:()=>input('category','Album group','select',['Gaggles','Reunions','Group photos','Miscellaneous'])+input('url','Album link (optional)','url'),doc:()=>input('category','Collection','select',['General','Minutes','Reunions','History']),memory:()=>input('rank','Rank (optional)')+input('station','Station (optional)')+input('year','Remembrance year')+input('archive','Include in name archive','select',['Yes','No'])};
+ $('main').innerHTML='<div class="between heading"><div><p class="eyebrow">'+role+' · '+(ed.status||'New draft')+'</p><h1>'+(ed.id?'Edit ':'New ')+kinds[k][2].toLowerCase()+'</h1></div>'+B('cancel','Back to list','arrow-left')+'</div><div class="cols"><section class="box pad"><div class="between">'+tabs('language',lang)+'<small>Language of entry</small></div><div class="line">'+input(tr('en','fr'),k==='memory'?tr('Full name','Nom complet'):tr('Title','Titre'))+input(tr('body','translation'),tr('Text','Texte'),'area')+'</div><p class="small">'+(k==='page'?'Type here or directly in the outlined areas of the preview.':'Preview updates as you type. Use both tabs for bilingual entries.')+'</p><div class="line"><h3>Shared details</h3><br>'+input('date',k==='memory'?'Date of death':k==='event'?'Event date':'Date','date')+(extra[k]?.()||'')+(k==='page'?styleControls():'')+'<label>'+(doc?'PDF document':'Photo (optional)')+'<input id="upload" type="file" accept="'+(doc?'application/pdf':'image/jpeg,image/png,image/webp')+'"></label><p class="small">Sample files only. '+(doc?'The same PDF serves both languages.':'JPG, PNG or WebP.')+' Stays on this device.</p><div class="files" id="fileInfo"></div></div></section><section class="preview"><div class="between" style="margin-bottom:12px"><h2>Page preview</h2><span class="pill">Preview · '+lang.toUpperCase()+'</span></div><div class="box sample" id="preview"></div><div class="tip" id="explain"></div></section></div><div class="bottom between"><div>'+B('cancel','Cancel','','ghost')+(ed.id?B('archive',ed.status==='Archived'?'Move to drafts':'Archive','archive','ghost'):'')+'</div><div class="group">'+B('save','Save draft','file-pen-line')+B('publish','Publish in demo','check','green')+'</div><div id="error" role="alert" class="error"></div></div>';
+ document.querySelectorAll('[data-field]').forEach(el=>{el.oninput=()=>{let key=el.dataset.field;ed[key]=el.value;dirty=true;
+ if(k==='memory'&&key==='en'&& !ed.id&&!ed.manualName)ed.fr=ed.en;if(k==='memory'&&key==='fr')ed.manualName=true;
+ if(k==='memory'&&key==='date'&&ed.date){let [y,m]=ed.date.split('-').map(Number);if(m<6)y--;ed.year=y+'–'+String(y+1).slice(-2);$('[data-field=year]').value=ed.year}
+ $('#error').textContent='';update()}});
+ $('#upload').onchange=e=>fileUpload(e.target,doc);update()
+}
+function update(){
+ $('#fileInfo').innerHTML=ed.photo||ed.file?esc(ed.filename||'Sample image')+' '+B('remove','Remove','x','ghost'):'';
+ $('#preview').innerHTML=article(ed,lang);
+ if(['page','news','event','memory','photo'].includes(ed.kind)){
+ for (const [selector,key] of [['h2',lang],['p',tr('body','translation')]]){
+  const part=$('#preview '+selector);if(!part)continue;
+  part.setAttribute('contenteditable','plaintext-only');if(!part.isContentEditable)part.setAttribute('contenteditable','true');
+  part.setAttribute('role','textbox');
+  part.setAttribute('aria-label',selector==='h2'?'Edit page title in preview':'Edit page text in preview');
+  part.dataset.placeholder=part.textContent;
+  part.textContent=ed[key];
+  part.onkeydown=e=>{if(selector==='h2'&&e.key==='Enter')e.preventDefault()};
+  part.oninput=()=>{
+    ed[key]=selector==='h2'?part.innerText.replace(/[\r\n]+/g,' '):part.innerText;
+    document.querySelector('[data-field="'+key+'"]').value=ed[key];
+    dirty=true;$('#error').textContent='';
+  }
+ }
+}
+let note={letter:'This issue will appear in Newsletters and the Document Library.',photo:'Albums are grouped by category and year.',memory:'The name archive and notices share one record. Check the suggested remembrance year.',page:'Click the outlined title or text in the preview to edit it directly. The layout stays fixed.',doc:'This file will appear in the Document Library.'};
+ $('#explain').textContent=(note[ed.kind]||'Both languages use the same date and photo.')+(!ed.fr||!ed.translation?'  French content is incomplete.':'')
+}
+function article(r,l){
+ let t=(en,fr)=>tr(en,fr,l),photo=assets[r.photo]||r.photo, extra='';
+
+ const img=photo&&r.layout!=='Hide photo'?'<img alt="" src="'+photo+'">':'';
+ const details=[r.date,r.venue,r.rank,r.station,r.year,r.sizes,r.category].filter(Boolean).map(esc).join(' · ');
+ return '<div class="mini"><img alt="" src="'+assets[season]+'"><b>SUPRAD Oldtimers</b></div><div class="pad"><div class="eyebrow">'+kinds[r.kind][l==='en'?0:3]+'</div><h2 style="text-align:'+(r.align==='Centre'?'center':'left')+'">'+esc(r[l]||t('Untitled','Titre à compléter'))+'</h2><div class="small">'+details+'</div>'+extra+(r.layout==='Below text'?'':img)+'<p style="margin-top:12px;font-size:'+(r.textSize==='Large'?'1.35rem':'1.08rem')+'">'+esc(t(r.body,r.translation)||t('Your text will appear here.','Texte à compléter.'))+'</p>'+(r.layout==='Below text'?img:'')+(r.file?'<p class="line"><a href="'+r.file+'" download="'+esc(r.filename)+'">'+esc(r.filename)+'</a></p>':'')+(r.url?'<p class="line small">'+esc(r.url)+'</p>':'')+'</div>'
+}
+function site(){
+ const pub=(a,b)=>tr(a,b,publicLang);const titles={all:'All sections',...Object.fromEntries(Object.entries(kinds).map(([k,v])=>[k,publicLang==='en'?v[0]:v[3]]))};
+ $('main').innerHTML='<div class="public"><div class="between heading">'+B('go:home','Admin Interface','arrow-left')+tabs('publicLang',publicLang)+'</div><div class="box"><section class="hero"><img src="'+assets[season]+'" alt=""><div><div class="eyebrow">CFS Leitrim · Ottawa</div><h1>SUPRAD Oldtimers</h1></div></section></div><p class="tip">'+pub('Website preview · Only published sample content is shown.','Aperçu du site · Seuls les exemples publiés sont affichés.')+'</p><div class="group section"><select id="section" aria-label="Section" style="flex:1">'+Object.entries(titles).map(([k,t])=>'<option value="'+k+'">'+(k==='all'&&publicLang==='fr'?'Toutes les sections':t)+'</option>').join('')+'<option value="archive">'+pub('Name archive','Répertoire des noms')+'</option></select><input class="search" id="siteSearch" placeholder="'+pub('Search all sample content','Rechercher dans les exemples')+'" aria-label="Search sample content"></div><div id="results"></div></div>';
+ function show(){
+ let k=$('#section').value,q=$('#siteSearch').value.toLowerCase();
+ let rows=records.map(r=>r.status==='Draft'&&r.published?r.published:r).filter(r=>r.status==='Published'&&(k==='all'||k===r.kind||k==='doc'&&r.kind==='letter'||k==='archive'&&r.kind==='memory'&&r.archive==='Yes')&&[r.en,r.fr,r.body,r.translation,r.station,r.rank,r.year,r.date,r.category].map(fold).join(' ').includes(fold(q)));
+ if(k==='photo')rows.sort((a,b)=>b.date.localeCompare(a.date));
+ if(k==='archive')rows.sort((a,b)=>a.en.localeCompare(b.en));
+ $('#results').innerHTML=rows.map((r,i)=>(k==='photo'&&r.date.slice(0,4)!==rows[i-1]?.date.slice(0,4)?'<h2 class="section">'+esc(r.date.slice(0,4))+'</h2>':'')+'<article class="box sample">'+article(r,publicLang)+(can(r.kind)?'<div style="padding:0 22px 20px">'+B('edit:'+r.id,pub('Edit this entry','Modifier cette fiche'),'pencil')+'</div>':'')+'</article>').join('')||'<div class="box empty">No matching published entries.</div>'
+ }
+ if(role==='Archive editor')$('#section').value='memory';$('#section').onchange=show;$('#siteSearch').oninput=show;show()
+}
+function commit(status){
+ if(!can(ed.kind)||loading)return;
+ let before=records.find(r=>r.id===ed.id),after={...ed,id:ed.id||++serial,by:role,status};
+ if(status==='Draft'&&before?.status==='Published')after.published=before;
+ if(status!=='Draft')delete after.published;
+ historyLog.unshift({before,after,action:status,time:new Date().toLocaleString()});
+ records=[after,...records.filter(r=>r.id!==after.id)];
+ dirty=false;ed=null;$('#pop').close();writeState();go(after.kind);toast(status+' · '+storageLabel())
+}
+function save(publish){if(loading){toast('Please wait for the attachment.');return}
+ let error=t=>{$('#error').textContent=t};if(!ed.en.trim())return error('Enter an English title or name first.');
+ if(publish){
+ if(!ed.fr.trim()||!ed.body.trim()||!ed.translation.trim())return error('Complete both language tabs before publishing. You can save a draft now.');
+ if(!ed.date)return error('Please choose a date.');
+
+ if(['letter','doc'].includes(ed.kind)&&!ed.file)return error('Choose a sample PDF first.');
+ if(ed.url&&!/^https:\/\/[^\s]+$/i.test(ed.url))return error('Use an HTTPS link.');
+ if(ed.kind==='photo'&&!ed.photo&&!ed.url)return error('Choose a photo or add an album link.');
+ }
+ modal(publish?'Publish in the demo?':'Save as draft?','<p><strong>'+esc(ed.en)+'</strong></p><p>'+(publish?'This entry will be visible in the sample site preview only.':'Only editors see drafts. A previously published version remains visible until you publish its replacement.')+'</p>'+B('close','Keep editing')+B(publish?'confirmPublish':'confirmSave',publish?'Publish in demo':'Save draft','check','green'))
+}
+document.addEventListener('click',e=>{
+ if(e.target.id==='shade')return closeMenu();
+ let btn=e.target.closest('button[data-do]');if(!btn)return;
+ let [action,v]=btn.dataset.do.split(':'),d=$('#pop');if(btn.closest('#rail'))closeMenu();
+ switch(action){
+ case 'close':d.close();break;
+ case 'menu':document.body.classList.add('menu');break;
+ case 'go':go(v);break;
+ case 'guide':guide();break;
+ case 'storage':keep();break;
+ case 'retain':if(retain){clearLocal();toast('Session mode. No new saves to this browser.')}else{retain=true;writeState();toast('Browser storage enabled on this device.')};$('#storage').innerHTML=I('save')+storageLabel();d.close();break;
+ case 'filter':go('all');statusFilter=v;$('#filter').value=v;list();break;
+ case 'import':importUI();break;
+ case 'sample':review(exampleCSV);break;
+ case 'template':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+exampleCSV],{type:'text/csv'}));a.download='SUPRAD_Sample_Archive.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);break}
+ case 'importNow':importNow();break;
+ case 'create':modal('Create new content','<p>Choose what you want to add.</p>'+allowed().map(k=>B('new:'+k,kinds[k][2],kinds[k][1])).join(''));break;
+ case 'new':d.close();start(v);break;
+ case 'edit':{let r=records.find(r=>r.id===+v);if(r)start(r.kind,r);break}
+ case 'language':lang=v;editor();break;
+ case 'publicLang':{const old=$('#section').value,q=$('#siteSearch').value;publicLang=v;site();$('#section').value=old;$('#siteSearch').value=q;$('#section').onchange();break}
+ case 'season':season=v;writeState();go('home');break;
+ case 'cancel':go(view);break;
+ case 'remove':ed.photo=ed.file=ed.filename='';$('#upload').value='';dirty=true;update();break;
+ case 'publish':save(true);break;
+ case 'save':save(false);break;
+ case 'confirmPublish':commit('Published');break;
+ case 'confirmSave':commit('Draft');break;
+ case 'archive':if(confirm('Change the status of this entry in the demo?'))commit(ed.status==='Archived'?'Draft':'Archived');break;
+ case 'restore':{let h=historyLog[+v];if(h.before&&can(h.before.kind)&&confirm('Restore the earlier version of '+h.before.en+'?')){ed={...h.before};commit(ed.status)}break}
+ case 'reset':if(confirm('Delete this demo’s saved changes in this browser and restore the original sample data?')){clearLocal();attachments=[];ed=null;dirty=false;seed();season=months[new Date().getMonth()];go('home')}break;
+ }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+init();
+</script><!--ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--></body></html>
