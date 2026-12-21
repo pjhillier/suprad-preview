@@ -26,3 +26,19 @@ article h2.dates{font:600 1.07rem Arial;margin:.4em 0;color:#714224}
 #filter{margin-top:7px}.prose blockquote{margin:1em 0;border-left:4px solid #b3915c;padding-left:1em}
 footer .wrap{font-size:1.03rem}.drop{max-height:70vh;overflow:auto}
 @media(max-width:850px){main.reading{display:block}.reading aside{margin-top:38px}.shophero .wrap{align-items:flex-start;padding-top:22px}.identity img{width:48px}.identity{gap:8px}#roll{grid-template-columns:1fr}.prose td{white-space:normal;min-width:100px}.shophero{background-position:center}}
+
+/*review2026*/
+.memsearch{margin:1em 0 1.4em;border-left:5px solid #ac7124;background:#edf4f1;color:#113b34;padding:1em;font-weight:650}
+.memsearch input,.memsearch button{width:100%;display:block;box-sizing:border-box;font:inherit;font-weight:400;padding:.6em;border:1px solid #62746c;border-radius:6px;margin:.5em 0;background:white;color:#143d34}
+#memorylist a{display:block;padding:.65em 0;border-top:1px solid #bdd2c9;overflow-wrap:anywhere}
+#memorylist{max-height:46vh;overflow:auto}
+.albums,.album-years tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:8px;list-style:none;margin:0;padding:0}
+.prose .album-years table,.prose .album-years tbody{display:block;min-width:0;width:100%}
+.prose .album-years tr{padding:12px 0;border-bottom:1px solid #aac2b8;grid-template-columns:repeat(auto-fill,minmax(min(100%,7rem),1fr))}
+.prose .album-years th{grid-column:1/-1;text-align:left;background:#153e35;color:white;padding:6px 12px;border-radius:6px}
+.prose .album-years td,.prose .albums li{display:block;margin:0;min-width:0;align-content:center;text-align:center;padding:10px 5px;border:1px solid #d0dfd9;border-radius:6px;background:#f5f8f5;overflow-wrap:anywhere}
+.prose .albums a,.album-years a{display:inline-block;min-height:32px}
+.prose .notice,.prose details{display:flow-root;scroll-margin-top:6rem}
+.prose details:not([open])>:not(summary){display:none}
+.prose img.portrait{width:auto;height:auto;object-fit:contain}
+#roll li,[id^=person-]{scroll-margin-top:6em}
