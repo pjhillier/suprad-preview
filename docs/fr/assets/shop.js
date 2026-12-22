@@ -29,7 +29,95 @@ $('#font').onclick=()=>{
  const large=!document.documentElement.classList.contains('large')
  textSize(large);try{localStorage.setItem('suprad-large',large?'yes':'no')}catch{}
 }
-function photo(parent,p,art=false){
+const choicesFor=p=>typeof colourChoices==='undefined'?[]:(colourChoices[p.sku]||[])
+const swatchName=k=>proposedColours[k][2]
+// Each print occupies a different region on the original 621 px mockup.
+const fabrics = {
+ 0:[25,116,130,501,460],1:[38,337,145,472,325],
+ 3:[36,163,90,384,358],4:[34,330,136,463,286],
+ 5:[40,325,135,465,309],6:[25,123,128,467,333],
+ 7:[24,327,155,469,306],11:[115,142,83,393,363]
+}
+const clamp=v=>Math.min(1,Math.max(0,v))
+const originals=new Map()
+function surface(i){
+ if(originals.has(i))return originals.get(i)
+ const source=(async()=>{
+  const image=new Image()
+  image.src=(document.body.dataset.media||(document.documentElement.lang.startsWith('fr')?'../../assets/':'../assets/'))+'sheet'+Math.floor(i/4)+'.webp'
+  await image.decode()
+  const box=document.createElement('canvas');box.width=box.height=621
+  const ctx=box.getContext('2d')
+  ctx.drawImage(image,-633*(i%2),i%4>1?-633:0)
+  const imageData=ctx.getImageData(0,0,621,621),data=imageData.data
+  const [mid,l,t,r,b]=fabrics[i]
+  const tones=new Float32Array(621*621),alpha=new Float32Array(621*621)
+  for(let j=0;j<tones.length;j++){
+   const x=j%621,y=Math.floor(j/621)
+   const R=data[4*j],G=data[4*j+1],B=data[4*j+2]
+   const light=.25*R+.6*G+.15*B
+   const print=x>l&&x<r&&y>t&&y<b
+   let a=clamp((155-light)/52)
+   if(i===11){
+    a=clamp((R-B-15)/21)*clamp((211-light)/32)
+    if(print)a*=clamp((41-(R-G))/12)*clamp((46-(G-B))/13)*clamp((light-42)/30)
+   }else if(i===5){
+    a*=clamp((10-Math.abs(R-B))/6)
+    if(print)a*=clamp((9-Math.abs(R-B))/6)*clamp((90-light)/31)
+   }else if(i===7){
+    a*=clamp((R-G-3)/14)
+    if(print&&Math.hypot(x-397,y-227)<61)a=0
+   }else if(i===1||i===4){
+    a*=clamp((G-R-1)/9)
+    if(print)a*=clamp((G-B-1)/5)*clamp((84-light)/25)
+   }else{
+    a*=clamp((B-R-1)/9)
+    if(print)a*=clamp((78-light)/22)
+    if(i===0&&print)a*=clamp((38-(B-R))/12)*clamp((19-(G-R))/7)
+   }
+   // Keep the dark green centre of each embroidered crest.
+   if(i===1&&Math.hypot(x-395,y-206)<25)a=0
+   if(i===4&&Math.hypot(x-399,y-220)<23)a=0
+   if(i===5&&Math.hypot(x-395,y-222)<22)a=0
+   if(i===6&&Math.hypot(x-313,y-218)<26)a=0
+   if(i===0&&Math.hypot(x-311,y-308)<58)a=0
+   alpha[j]=a
+   tones[j]=Math.max(-1.2,Math.min(1.8,(light-mid)/(mid+6)))
+  }
+  return {imageData,tones,alpha}
+ })()
+ originals.set(i,source)
+ return source
+}
+async function previewFabric(sprite,p,key){
+ if(!sprite||!key)return
+ const i=p.image,hex=proposedColours[key][0]
+ const rgb=[1,3,5].map(start=>parseInt(hex.slice(start,start+2),16))
+ try{
+  const {imageData,tones,alpha}=await surface(i)
+  if(!sprite.isConnected)return
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=621
+  const ctx=canvas.getContext('2d'),out=ctx.createImageData(621,621)
+  out.data.set(imageData.data)
+  for(let j=0;j<tones.length;j++){
+   if(!alpha[j])continue
+   for(let c=0;c<3;c++){
+    const base=rgb[c],lum=tones[j]
+    const value=base+lum*(lum<0?base*.86:Math.min(65,base*.38+14))
+    out.data[j*4+c]+=alpha[j]*(value-out.data[j*4+c])
+   }
+  }
+  ctx.putImageData(out,0,0)
+  canvas.setAttribute('aria-hidden','true')
+  sprite.replaceChildren(canvas)
+  sprite.setAttribute('aria-label',p.title+' · '+swatchName(key))
+ }catch{
+  const note=sprite.closest('.two')?.querySelector('.fabrichelp')
+  if(note)note.textContent=document.documentElement.lang.startsWith('fr')?'Aperçu indisponible. La sélection est conservée.':'Preview unavailable. Your selection is retained.'
+ }
+}
+
+function photo(parent,p,art=false,key=""){
  const box=add(parent,'span','','photo'+(art?' artwork':''))
 
  if(art||p.image>=12){
@@ -39,6 +127,7 @@ function photo(parent,p,art=false){
  img.alt=art?'Illustration originale de SUPRAD':p.title
  }else{
  const sprite=add(box,'span','','sheet s'+Math.floor(p.image/4)+' q'+p.image%4)
+ if(key)previewFabric(sprite,p,key)
  sprite.setAttribute('role','img');sprite.setAttribute('aria-label',p.title+', modèle en '+p.colour)
  }
  return box
@@ -53,7 +142,7 @@ function catalogue(){
  const b=action(items,'',()=>choose(p),'product')
  photo(b,p)
  add(b,'strong',p.title)
- add(b,'span',p.colour+(p.sizes.length?' · '+p.sizes[0]+'–'+p.sizes.at(-1):''),'meta')
+ add(b,'span',(choicesFor(p).length?choicesFor(p).length+' couleurs proposées':p.colour)+(p.sizes.length?' · '+p.sizes[0]+'–'+p.sizes.at(-1):''),'meta')
  const price=add(b,'span',money(p.cents),'price')
  add(price,'span',p.status==='Essai'?'Voir les détails':p.status==='Fournisseur'?'Chez le fournisseur':p.status,'flag')
  }
@@ -75,13 +164,14 @@ function countbox(parent,initial,onChange){
 function choose(p){
  start(p.title,true)
  const grid=add(body,'div','','two'),left=add(grid,'div'),right=add(grid,'div')
+ let colour=''
  const display=add(left,'div')
  photo(display,p)
  if(p.art&&p.image!==12){
  const controls=add(left,'div','','controls')
  for(const name of ['Article','Illustration originale']){
  const b=action(controls,name,()=>{
- display.replaceChildren();photo(display,p,name!=='Article')
+ display.replaceChildren();photo(display,p,name!=='Article',colour)
  for(const c of controls.children)c.setAttribute('aria-pressed',c===b)
  })
  b.setAttribute('aria-pressed',name==='Article')
@@ -90,7 +180,29 @@ function choose(p){
  add(left,'small',p.image===13?'Photo de l’Association.':'Modèle proposé. Les couleurs et les motifs peuvent varier.')
  add(right,'div',money(p.cents)+' CAD','cost')
  add(right,'p',p.description)
- add(right,'strong',p.colour)
+ 
+ const options=choicesFor(p)
+ if(options.length){
+ const group=add(left,'fieldset','','uniforms')
+ add(group,'legend','Choisissez une couleur')
+ for(const k of options){
+ const label=add(group,'label')
+ const input=add(label,'input')
+ input.type='radio';input.name='garment';input.value=k
+ const dot=add(label,'span','','fabric')
+ dot.style.backgroundColor=proposedColours[k][0];dot.setAttribute('aria-hidden','true')
+ add(label,'span',swatchName(k))
+ input.onchange=()=>{
+      colour=k;msg.textContent=''
+      display.replaceChildren();photo(display,p,false,k)
+      const controls=left.querySelector('.controls')
+      if(controls)for(const c of controls.children)c.setAttribute('aria-pressed',c===controls.firstElementChild)
+      const status=left.querySelector('.fabrichelp')
+      status.textContent=(document.documentElement.lang.startsWith('fr')?'Aperçu · ':'Preview · ')+swatchName(k)+(document.documentElement.lang.startsWith('fr')?' — teinte approximative.':' — approximate shade.')
+    }
+ }
+ add(left,'small','Sélectionnez une teinte pour voir un aperçu. Couleurs et tailles à confirmer.','fabrichelp').setAttribute('role','status')
+ }else add(right,'strong',p.colour)
  if(p.format)add(right,'p',p.format)
  const available=['Essai','Sur demande'].includes(p.status)
  let size='',qty=1
@@ -106,17 +218,19 @@ function choose(p){
  const msg=add(right,'div','','error');msg.setAttribute('role','alert')
  if(available){
  action(right,'Ajouter au panier',()=>{
+ if(options.length&&!colour){msg.textContent='Veuillez choisir une couleur.';left.querySelector('input[name=garment]').focus();return}
  if(p.sizes.length&&!size){msg.textContent='Choisissez d’abord une taille.';return}
- const key=p.sku+'|'+size,n=(cart.get(key)?.qty||0)+qty
+ const key=p.sku+'|'+size+'|'+colour,n=(cart.get(key)?.qty||0)+qty
  if(n>10){msg.textContent='Limite de 10 par modèle et par taille pour cet essai.';return}
- cart.set(key,{sku:p.sku,size,qty:n});changed();basket()
+ cart.set(key,{sku:p.sku,size,colour,qty:n});changed();basket()
  },'btn')
  add(right,'small',p.status==='Sur demande'?'Sur demande seulement. Cet essai ne réserve aucun article.':'Panier de démonstration. Aucun paiement ni envoi de commande.')
  }else if(p.status==='À venir')add(right,'p','À venir · Les commandes ne sont pas encore ouvertes.','note')
+ if(p.link&&options.length)add(right,'small','Votre sélection reste ici. Choisissez de nouveau vos options sur le site du fournisseur.','fabrichelp')
  if(p.link&&p.status!=='À venir'){
  const a=add(right,'a','Voir sur '+new URL(p.link).hostname.replace(/^www\./,''),available?'secondary':'btn')
  a.href=p.link;a.target='_blank';a.rel='noopener noreferrer'
- add(right,'small','La fiche du fournisseur s’ouvre dans un nouvel onglet. Vérifiez le modèle, le prix et les options sur ce site.'+(p.sizes.length?' Choisissez de nouveau votre taille sur son site.':''))
+ add(right,'small','La fiche du fournisseur s’ouvre dans un nouvel onglet. Vérifiez le modèle, le prix et les options sur ce site.'+(!options.length&&p.sizes.length?' Choisissez de nouveau votre taille sur son site.':''))
  }
  action(right,'Retour au catalogue',()=>dialog.close(),'secondary')
 }
@@ -130,8 +244,8 @@ function basket(review=false){
  const total=()=>[...cart.values()].reduce((sum,it)=>sum+it.qty*lookup(it.sku).cents,0)
  for(const [key,item] of cart){
  const p=lookup(item.sku),r=add(body,'div','','shoprow')
- photo(r,p)
- const t=add(r,'strong',p.title+' '+item.size)
+ photo(r,p,false,item.colour)
+ const t=add(r,'strong',[p.title,item.size,item.colour?swatchName(item.colour):''].filter(Boolean).join(' · '))
  if(review)add(t,'small','Quantité '+item.qty)
  const price=add(r,'span',money(item.qty*p.cents))
  if(!review){

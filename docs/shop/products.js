@@ -244,3 +244,19 @@ const kitProducts = [
     "link": "https://www.ecgpromo.com/si/969524456/bqvmr-ukljq/atc-everyday-fleece-full-zip-hooded-sweatshirt"
   }
 ];
+const proposedColours = {
+ navy:['#192F4A','Navy blue · RCN','Bleu marine · MRC'],
+ army:['#44543A','Army green','Vert armée'],
+ air:['#63829D','Blue-grey · RCAF','Bleu-gris · ARC'],
+ grey:['#ACAFB2','Grey','Gris']
+}
+const colourChoices = {
+ 'TEE':['navy','army','air','grey'],
+ 'BGWTR-ZGJTL':['navy','army','air','grey'],
+ 'YPVPO-BXDXR':['navy','army','air','grey'],
+ 'TBLNP-AMCRO':['navy','army','air','grey'],
+ 'ZDTMP-WKJDO':['navy','army','air','grey'],
+ 'ZNMYU-YPYHN':['navy','army','air','grey'],
+ 'WSBJU-WLXXN':['navy','army','air','grey'],
+ 'BQVMR-UKLJQ':['navy','army','air','grey']
+}

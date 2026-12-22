@@ -38,3 +38,15 @@ textarea{font:inherit;display:block;width:100%;padding:8px}#body input,#body tex
 .intro{flex-wrap:wrap}.intro small{margin-bottom:12px;flex-basis:100%}
 #body .shoprow .photo{flex:none}
 @media(max-width:800px){.shophead #font{display:block;font-size:1rem;order:3;flex-basis:100%;text-align:right;padding-block:6px}}
+
+.uniforms{min-width:0;margin:1rem 0 .5rem;padding:0;border:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.45rem}
+.uniforms legend{padding:0;margin:0 0 .6rem;font-weight:700;font-size:1.14rem}
+.uniforms label{display:flex;align-items:center;gap:.48rem;min-height:3.2rem;cursor:pointer;padding:.45rem .55rem;border:1px solid #90998c;background:#fff;color:#183830;border-radius:7px;font-weight:600;line-height:1.24}
+.uniforms input{height:1.1rem;width:1.1rem;margin:0;accent-color:#174d40;flex:none}
+.uniforms label:has(:checked){background:#eef7ef;border-color:#144738;box-shadow:inset 0 0 0 1px #144738}
+.uniforms label:focus-within{outline:3px solid #985318;outline-offset:2px}
+.fabric{height:1.55rem;width:1.55rem;flex:none;border-radius:50%;border:1px solid #0004}
+.two small.fabrichelp{display:block;font-size:1rem;line-height:1.4;margin:.65rem 0;color:#40554c}
+.shoprow strong{overflow-wrap:anywhere}
+
+.sheet canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.two>div{min-width:0}.two .fabrichelp{margin-bottom:1rem}.uniforms label{font-size:1rem}@media(max-width:800px){.two .uniforms{grid-template-columns:1fr 1fr}.two .uniforms label{gap:.32rem;font-size:.94rem}.two .fabric{width:1.1rem;height:1.1rem}}@media(max-width:370px){.two .uniforms{grid-template-columns:1fr}}
