@@ -1,3 +1,16 @@
+;(()=>{
+ const bar=document.querySelector('.previewbar'), language=bar?.querySelector('.langlink'), row=document.querySelector('.utility .wrap')
+ if(!language||!row)return
+ row.append(language)
+ bar.remove()
+ const footer=document.querySelector('footer .wrap, footer')
+ if(footer&&!footer.querySelector('.review-note')){
+ const note=document.createElement('small')
+ note.className='review-note'
+ note.textContent='Aperçu du site · Pour consultation seulement'
+ footer.append(note)
+ }
+})()
 const $=s=>document.querySelector(s), icons={
 people:'M14 21v-3a6 5 0 0 0-12 0v3M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4a4 4 0 0 1 0 7M17 14q5 1 5 6',
 shop:'M4 8h16l1 13H3zM8 10V6a4 4 0 1 1 8 0v4',

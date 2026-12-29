@@ -153,3 +153,39 @@ html.large.xl{font-size:150%}
  .paper,.entry,li,img,tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}
 }
 @media screen{.contrast .brand img,.contrast .mast img{background:white!important;border-radius:5px}.contrast .utility .wrap{gap:10px;padding-block:8px}}
+
+/* Keep a working language link on older pages even without scripts. */
+body>.previewbar{justify-content:flex-end;background:var(--green);padding:2px 5%;border:none}
+body>.previewbar>:not(.langlink){display:none}
+body .utility .wrap{flex-wrap:wrap;gap:8px 20px;padding-block:4px}
+.utility .place{margin-right:0}
+.utility #size{margin-left:auto}
+.utility .place+#size{margin-left:auto}
+.utility .wrap .langlink,.shophead .wrap .langlink{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:4px 12px;border:1px solid currentColor;border-radius:6px;font-size:1rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;margin-inline-start:0}
+.utility .langlink{color:#ffedbe}
+.utility .langlink:hover{background:#fff4d8;color:#153f32}
+footer .wrap{flex-wrap:wrap}
+footer .review-note{display:block;font-size:.92rem;line-height:1.45;flex:1 0 100%;padding:10px 0;text-align:right;border-top:1px solid #ffffff55}
+@media(max-width:1050px){
+ body .utility .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+ body .utility .place{display:none}
+ .utility .wrap button+button{padding-left:10px}
+ .utility .wrap button{font-size:1rem!important}
+ .utility .wrap #size{margin:0;justify-content:start}
+ .utility .langlink{justify-self:end}
+}
+@media(max-width:620px){
+ .utility .wrap #size{font-size:0!important;gap:0;min-width:44px;justify-content:center}
+ .utility .wrap #size::before{content:'Aa';font:bold 1.3rem Georgia,serif}
+ .utility .wrap button+button{justify-content:center;gap:5px;padding-left:4px}
+ .utility .wrap .langlink{padding-inline:8px}
+}
+@media(max-width:400px){
+ html.large .utility .wrap button[data-open=search]{font-size:0!important}
+ html.large .utility .wrap button[data-open=search] svg{width:26px;height:26px}
+}
+@media(min-width:1051px){
+ .large .utility .place{display:none}
+ .large .utility .wrap #size{margin-left:0}
+ .large .utility .wrap .langlink{margin-left:auto}
+}

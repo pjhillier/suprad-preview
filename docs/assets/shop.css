@@ -58,3 +58,33 @@ textarea{font:inherit;display:block;width:100%;padding:8px}#body input,#body tex
 .intro.shop-contact a.reach[target="_blank"]:hover{text-decoration:underline}
 @media(max-width:950px){.shophero .wrap{padding-bottom:74px}}
 @media(max-width:600px){.intro.shop-contact>div{width:100%}}
+
+.shophead .wrap{flex-wrap:wrap;gap:14px}
+.shophead .wrap .langlink{color:#153f32}
+.shophead .wrap .langlink:hover{background:#153f32;color:white}
+@media(max-width:1150px){
+ .shophead .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+ .shophead .wrap .brand{grid-column:1;grid-row:1;min-width:0;overflow-wrap:anywhere}
+ .shophead .wrap .langlink{grid-column:2;grid-row:1;justify-self:end}
+ .shophead .wrap .home{display:none}
+ .shophead .wrap #font{display:block;grid-column:1;grid-row:2;min-height:44px;text-align:left}
+ .shophead .wrap #basket{grid-column:2;grid-row:2;justify-self:end}
+}
+@media(max-width:520px){
+ .shophead .wrap .brand{font-size:1.06rem}
+ .shophead .wrap .brand small{letter-spacing:.05em}
+ .large .shophead .brand img{display:none}
+ .shophead .wrap .langlink{padding-inline:8px}
+ .large .shophead .wrap .brand{font-size:.86rem}
+ .large .shophead .wrap #basket{font-size:.83rem}
+}
+
+@media(min-width:1151px){
+ .large .shophead .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ .large .shophead .wrap .brand{grid-area:1/1}
+ .large .shophead .wrap .langlink{grid-area:1/2;justify-self:end}
+ .large .shophead .wrap .home{display:none}
+ .large .shophead .wrap #font{grid-area:2/1;text-align:left}
+ .large .shophead .wrap #basket{grid-area:2/2;justify-self:end}
+ .shophead .wrap .langlink{margin-inline-start:auto}
+}
