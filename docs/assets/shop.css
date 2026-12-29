@@ -50,3 +50,11 @@ textarea{font:inherit;display:block;width:100%;padding:8px}#body input,#body tex
 .shoprow strong{overflow-wrap:anywhere}
 
 .sheet canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.two>div{min-width:0}.two .fabrichelp{margin-bottom:1rem}.uniforms label{font-size:1rem}@media(max-width:800px){.two .uniforms{grid-template-columns:1fr 1fr}.two .uniforms label{gap:.32rem;font-size:.94rem}.two .fabric{width:1.1rem;height:1.1rem}}@media(max-width:370px){.two .uniforms{grid-template-columns:1fr}}
+
+/* Leave room for the season control when the header wraps. */
+.intro.shop-contact>div{display:flex;gap:10px;flex-wrap:wrap}
+.intro.shop-contact a.reach[target="_blank"]::before{display:none}
+.intro.shop-contact a.reach[target="_blank"]{background:#fff;border:2px solid var(--green);color:var(--green)}
+.intro.shop-contact a.reach[target="_blank"]:hover{text-decoration:underline}
+@media(max-width:950px){.shophero .wrap{padding-bottom:74px}}
+@media(max-width:600px){.intro.shop-contact>div{width:100%}}

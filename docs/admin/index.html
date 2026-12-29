@@ -16,7 +16,9 @@
 #note{pointer-events:none;bottom:105px}.listrow .row>div{overflow-wrap:anywhere}.hero h1{font-weight:500}
 @media(max-width:760px){.work button:last-child{margin-left:0}.work{gap:6px}.work button{padding:8px 10px}.top .demo{font-size:0}.top .demo:after{content:'DEMO';font-size:10px}}
 @media(max-width:760px){.top{display:grid;grid-template-columns:auto minmax(0,1fr)}.top .row:last-child{justify-content:flex-end}.top .demo{display:none}.top #role{width:100%;max-width:240px;font-size:16px;min-width:0}.hero{min-height:182px}.hero img{object-position:61% center}.hero:before{background:linear-gradient(90deg,#082d2af7,#082d2a44)}.top button,button,input,select,textarea{touch-action:manipulation}#rail{width:min(295px,88vw);padding-bottom:55px}.hero h1{font-size:33px}.bottom{padding-bottom:calc(14px + env(safe-area-inset-bottom))}.top #storage{display:none}main{margin-bottom:65px}.listrow>div:first-child{min-width:0}#preview [contenteditable]{-webkit-user-select:text;user-select:text}} .reviewlinks{display:flex;align-items:center;flex-wrap:wrap;gap:14px;background:#e5efe9;padding:18px;border-radius:12px;margin-top:18px}.reviewlinks div{flex:1 1 240px}.reviewlinks a{background:#15443c;color:white;border-radius:7px;text-decoration:none;padding:12px 18px;font-weight:650}.reviewlinks a:hover{background:#265f54}.svtools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.svtools a,.svbox a{color:#11463c;text-underline-offset:4px;font-weight:650}.svtools a{padding:10px 12px;border:1px solid #9cb4a9;border-radius:8px;background:white}.svbox{padding:14px;background:#e9f0ea;border-radius:8px}.svbox input[type=checkbox]{width:20px;height:20px;display:inline;vertical-align:middle}.svbox label{margin-block:12px}.svbox a{display:inline-block;padding:7px 0}.listrow .small{overflow-wrap:anywhere}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #b57b1c;outline-offset:3px}@media(max-width:760px){.reviewlinks{gap:8px;padding:12px}.reviewlinks a,.svtools a{flex:1 1 42%;padding:10px 5px;font-size:16px;text-align:center}.svtools{gap:8px}.svbox{padding:10px}}
-.rollRows{max-height:55vh;overflow:auto;margin-bottom:18px}.rollRows label{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #dde4df;margin:0}.rollRows label span{flex:1;overflow-wrap:anywhere}.rollRows input[type=checkbox]{width:22px;height:22px;flex:none}.rollRows b{font-size:1rem}.rollRows label:has(:not(input:checked):is(input)){background:#fff2d6}.rollRows small{display:block}#pasteRoll{min-height:95px}#review{padding-bottom:110px}#review .bottom{flex-wrap:wrap}#rollCount{font-size:16px}#csv{min-width:0;max-width:100%}</style></head>
+.rollRows{max-height:55vh;overflow:auto;margin-bottom:18px}.rollRows label{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #dde4df;margin:0}.rollRows label span{flex:1;overflow-wrap:anywhere}.rollRows input[type=checkbox]{width:22px;height:22px;flex:none}.rollRows b{font-size:1rem}.rollRows label:has(:not(input:checked):is(input)){background:#fff2d6}.rollRows small{display:block}#pasteRoll{min-height:95px}#review{padding-bottom:110px}#review .bottom{flex-wrap:wrap}#rollCount{font-size:16px}#csv{min-width:0;max-width:100%} .tribute{overflow-wrap:anywhere;display:flow-root}.sample .tribute img{display:block;width:auto;max-width:100%;height:auto;max-height:275px;margin:0 auto 16px;border-radius:8px}.tribute .life{font-weight:600;color:#345951}.tribute .motto{clear:both;border-top:1px solid #b8cec4;margin:20px 0 0;padding:15px 0 0;color:#174c3c;font:italic 1.2rem Georgia,serif;text-align:center}.tribute a{display:inline-block;padding:8px 0;text-decoration:underline}.sample{container-type:inline-size;min-width:0;overflow-wrap:anywhere}
+@container (min-width:375px){.sample .tribute.side img{float:left;margin:0 18px 12px 0;max-width:36%}}
+</style></head>
 <body><div id="shade"></div><aside id="rail"></aside><div id="app"><div class="top between" id="top"></div><main id="main"><div class="hero"><img src="winter.webp" alt=""><div><div class="eyebrow">SUPRAD Oldtimers Association</div><h1>Admin Interface</h1></div></div>
 <div class="section"><h2>Admin Interface</h2></div>
 <p class="tip">If the interactive dashboard doesn't appear, open this link in Safari with JavaScript enabled. You can still review the sample tasks below.</p>
@@ -62,7 +64,7 @@ function storageError(){
 function init(){
  seed();
  let started=false;
- function done(){if(started)return;started=true;if(location.hash==='#roll'){role='Archive editor';view='import'}render()}
+ function done(){if(started)return;started=true;if(location.hash==='#obituaries'&&can('obit'))view='obit';if(location.hash==='#roll'){role='Archive editor';view='import'}render()}
  setTimeout(done,1600);
  try{
  const open=indexedDB.open('SUPRAD-mobile-v2-'+location.pathname,1);
@@ -195,7 +197,7 @@ function fileUpload(el,doc){
  reader.onload=()=>{loading=false;if(ed!==entry)return;
  const data=reader.result;
  if(doc&&!data.startsWith('data:application/pdf;base64,JVBERi0'))return reject('Choose a valid PDF.');
- ed[doc?'file':'photo']=data;ed.filename=f.name;dirty=true;update()};
+ ed[doc?'file':'photo']=data;ed.filename=f.name;dirty=true;revised('photo');update()};
  reader.onerror=()=>{loading=false;toast('Could not open this file.')};reader.readAsDataURL(f)
 }
 function guide(){modal('Your first five minutes','<p>Select a role at the top of the dashboard. This is a simulation with fictional content. No sign-in or server is involved.</p><ol><li><b>Website manager</b> · Open Edit welcome page, click inside the page preview and change the heading. Try the French tab and preview both versions.</li><li>Save a draft. Sample site still shows the previous edition. Publish in demo to replace it. Restore the previous version under Revision history.</li><li>Open the Winter newsletter draft. Attach a sample PDF and publish. Look in both Newsletters and Documents.</li><li><b>Archive editor</b> · Import the sample spreadsheet and review the flagged records. Search by name or year in the Remembrance roll. The website manager handles full notices under Obituaries.</li></ol><p>Use sample data only. Saved changes last until reload unless you enable browser storage. No changes reach the Association website.</p>'+B('storage','Storage options','save'))}
@@ -226,7 +228,7 @@ function render(){
  let quick=role==='Website manager'?[['edit:5','Edit welcome page','panels-top-left'],['new:news','Add announcement','newspaper'],['edit:2','Edit newsletter','file-up']]:[['new:memory','Add a name','plus'],['go:memory','Search archive','search'],['import','Import records','file-up']];
  let what=home?'<section class="hero"><img src="'+assets[season]+'" alt=""><div><div class="eyebrow">Website administration</div><h1>Admin Interface</h1>'+B('create','Create new','plus','gold')+'</div><span class="caption">CFS Leitrim · '+season+'</span></section><div class="section between"><h2>Quick actions</h2>'+B('guide','Demo guide','circle-help','ghost')+'</div><div class="actions">'+quick.map(([a,s,i])=>'<button data-do="'+a+'"><span class="tile">'+I(i)+'</span>'+s+I('arrow-up-right')+'</button>').join('')+'</div><div class="section between"><h2>Practice content</h2>'+B('go:all','View all','arrow-right','ghost')+'</div>':'<div class="between heading"><h1>'+title+'</h1>'+B(all?'create':'new:'+view,all?'Create new':'Add '+kinds[view][2].toLowerCase(),'plus','green')+'</div>';
  if(home){
- what=what.replace('</section>','</section><section class="reviewlinks"><div><strong>Christmas review · 0.5.1</strong><br><small>Visit the site or try the new tools with sample data.</small></div><a href="review.html">What’s new</a><a href="review.html?lang=fr" lang="fr">Nouveautés</a><a href="../index.html" target="_blank" rel="noopener">English ↗</a><a href="../fr/index.html" target="_blank" rel="noopener">Français ↗</a></section>');
+ what=what.replace('</section>','</section><section class="reviewlinks"><div><strong>Website review · 0.5.2</strong><br><small>Public demo. Use fictional names, photos and documents only.</small></div><a href="review.html">What’s new</a><a href="review.html?lang=fr" lang="fr">Nouveautés</a><a href="../index.html" target="_blank" rel="noopener">English ↗</a><a href="../fr/index.html" target="_blank" rel="noopener">Français ↗</a></section>');
  what=what.replace('<div class="section between"><h2>Quick actions','<nav class="svtools" aria-label="Practice tools"><a href="review.html#translate">Translation</a><a href="review.html#accounts">Accounts &amp; roles</a><a href="review.html#documents">File checks</a><a href="review.html#guide">Volunteer guide</a></nav><div class="section between"><h2>Quick actions')
  const set=visible(),drafts=set.filter(r=>r.status==='Draft').length,missing=set.filter(r=>r.kind!=='memory'&&(!r.fr||!r.translation)).length;
  const counts='<div class="group work">'+B('filter:Draft',drafts+(drafts===1?' draft':' drafts'),'file-pen-line')+B('filter:Needs French',missing+(missing===1?' needs French':' need French'),'panels-top-left')+B('import','Import archive','file-up')+'</div>';
@@ -254,7 +256,7 @@ function reviewUI(){
  box.onchange=()=>{ed.checkedBoth=box.checked;ed.recheck=false;dirty=true;reviewUI()}
 }
 function revised(key){
- if(['en','body','fr','translation'].includes(key)){
+ if(['en','body','fr','translation','birth','date','url','portrait','closing','photo','category','venue'].includes(key)){
  if(ed.checkedBoth||ed.checkedBoth===undefined&&ed.status==='Published')ed.recheck=true
  ed.checkedBoth=false;reviewUI()
  }
@@ -266,19 +268,19 @@ function list(){
 }
 function start(kind,r){
  if(!can(kind)||!leave())return;
- ed=r?{...r}:{kind,en:'',fr:'',body:'',translation:'',date:new Date().toISOString().slice(0,10),stock:'Available',archive:'Yes',category:kind==='photo'?'Gaggles':'General'};
+ ed=r?{...r}:{kind,en:'',fr:'',body:'',translation:'',date:kind==='obit'?'':new Date().toISOString().slice(0,10),stock:'Available',archive:'Yes',category:kind==='photo'?'Gaggles':'General'};
  lang='en';render()
 }
 function input(key,label,type='text',values=[]){
  const v=esc(ed[key]);
- return '<label>'+label+(type==='area'?'<textarea data-field="'+key+'">'+v+'</textarea>':type==='select'?'<select data-field="'+key+'">'+values.map(o=>'<option '+(ed[key]===o?'selected':'')+'>'+o+'</option>').join('')+'</select>':'<input type="'+type+'" data-field="'+key+'" value="'+v+'" '+(type==='number'?'min="0" step="0.01"':'')+'>')+'</label>'
+ return '<label>'+label+(type==='area'?'<textarea data-field="'+key+'">'+v+'</textarea>':type==='select'?'<select data-field="'+key+'">'+values.map(o=>'<option '+(ed[key]===o?'selected':'')+'>'+({Centre:tr('Centre','Au centre'),Left:tr('Left','À gauche'),Include:tr('Include','Inclure'),Omit:tr('Omit','Omettre')}[o]||o)+'</option>').join('')+'</select>':'<input type="'+type+'" data-field="'+key+'" value="'+v+'" '+(type==='number'?'min="0" step="0.01"':'')+'>')+'</label>'
 }
 function tabs(prefix,l){return '<div class="tab">'+['en','fr'].map(k=>B(prefix+':'+k,k==='en'?'English':'Français','',k===l?'on':'')).join('')+'</div>'}
 function editor(){
  if(ed.kind==='memory')return rollEditor()
  let k=ed.kind,doc=['letter','doc'].includes(k);
- let extra={event:()=>input('venue','Venue'),photo:()=>input('category','Album group','select',['Gaggles','Reunions','Group photos','Miscellaneous'])+input('url','Album link (optional)','url'),doc:()=>input('category','Collection','select',['General','Minutes','Reunions','History'])};
- $('main').innerHTML='<div class="between heading"><div><p class="eyebrow">'+role+' · '+(ed.status||'New draft')+'</p><h1>'+(ed.id?'Edit ':'New ')+kinds[k][2].toLowerCase()+'</h1></div>'+B('cancel','Back to list','arrow-left')+'</div><div class="cols"><section class="box pad"><div class="between">'+tabs('language',lang)+'<small>Language of entry</small></div><div class="line">'+input(tr('en','fr'),k==='obit'?tr('Full name','Nom complet'):tr('Title','Titre'))+input(tr('body','translation'),tr('Text','Texte'),'area')+'</div><p class="small">'+(k==='page'?'Type here or directly in the outlined areas of the preview.':'Preview updates as you type. Use both tabs for bilingual entries.')+'</p><div class="svbox"><strong id="svstate" role="status"></strong><label><input id="reviewed" type="checkbox"> I have checked both versions and links</label><a href="review.html#translate" target="_blank" rel="noopener">Try a sample translation ↗</a><br><small>Opens a separate practice example. Your text stays here.</small></div><div class="line"><h3>Shared details</h3><br>'+input('date',k==='obit'?'Date of death':k==='event'?'Event date':'Date','date')+(extra[k]?.()||'')+(k==='page'?styleControls():'')+'<label>'+(doc?'PDF document':'Photo (optional)')+'<input id="upload" type="file" accept="'+(doc?'application/pdf':'image/jpeg,image/png,image/webp')+'"></label><p class="small">Sample files only. '+(doc?'The same PDF serves both languages.':'JPG, PNG or WebP.')+' Stays on this device.</p><div class="files" id="fileInfo"></div></div></section><section class="preview"><div class="between" style="margin-bottom:12px"><h2>Page preview</h2><span class="pill">Preview · '+lang.toUpperCase()+'</span></div><div class="box sample" id="preview"></div><div class="tip" id="explain"></div></section></div><div class="bottom between"><div>'+B('cancel','Cancel','','ghost')+(ed.id?B('archive',ed.status==='Archived'?'Move to drafts':'Archive','archive','ghost'):'')+'</div><div class="group">'+B('save','Save draft','file-pen-line')+B('publish','Publish in demo','check','green')+'</div><div id="error" role="alert" class="error"></div></div>';
+ let extra={obit:()=>input('birth',tr('Date of birth (optional)','Date de naissance (facultative)'),'date')+input('url',tr('Obituary link (optional, https://)','Lien vers l’avis de décès (facultatif, https://)'),'url')+input('portrait',tr('Photo position','Position de la photo'),'select',['Centre','Left'])+input('closing',tr('Closing tribute','Formule d’hommage'),'select',['Include','Omit'])+'<small>'+tr('For practice, use https://example.org/notice. On small screens the photo is centred.','Pour l’essai, utilisez https://example.org/notice. Sur les petits écrans, la photo est centrée.')+'</small>',event:()=>input('venue','Venue'),photo:()=>input('category','Album group','select',['Gaggles','Reunions','Group photos','Miscellaneous'])+input('url','Album link (optional)','url'),doc:()=>input('category','Collection','select',['General','Minutes','Reunions','History'])};
+ $('main').innerHTML='<div class="between heading"><div><p class="eyebrow">'+role+' · '+(ed.status||'New draft')+'</p><h1>'+(ed.id?'Edit ':'New ')+kinds[k][2].toLowerCase()+'</h1></div>'+B('cancel','Back to list','arrow-left')+'</div><div class="cols"><section class="box pad"><div class="between">'+tabs('language',lang)+'<small>Language of entry</small></div><div class="line">'+input(tr('en','fr'),k==='obit'?tr('Full name','Nom complet'):tr('Title','Titre'))+input(tr('body','translation'),tr('Text','Texte'),'area')+'</div><p class="small">'+(k==='page'?'Type here or directly in the outlined areas of the preview.':'Preview updates as you type. Use both tabs for bilingual entries.')+'</p><div class="svbox"><strong id="svstate" role="status"></strong><label><input id="reviewed" type="checkbox"> I have checked both versions and links</label><a href="review.html#translate" target="_blank" rel="noopener">Try a sample translation ↗</a><br><small>Opens a separate practice example. Your text stays here.</small></div><div class="line"><h3>Shared details</h3><br>'+input('date',k==='obit'?tr('Date of death','Date de décès'):k==='event'?'Event date':k==='letter'?'Issue date':k==='photo'?'Album date':'Date','date')+(extra[k]?.()||'')+(k==='page'?styleControls():'')+'<label>'+(doc?'PDF document':'Photo (optional)')+'<input id="upload" type="file" accept="'+(doc?'application/pdf':'image/jpeg,image/png,image/webp')+'"></label><p class="small">Sample files only. '+(doc?'The same PDF serves both languages.':'JPG, PNG or WebP.')+' Stays on this device.</p><div class="files" id="fileInfo"></div></div></section><section class="preview"><div class="between" style="margin-bottom:12px"><h2>Page preview</h2><span class="pill">Preview · '+lang.toUpperCase()+'</span></div><div class="box sample" id="preview"></div><div class="tip" id="explain"></div></section></div><div class="bottom between"><div>'+B('cancel','Cancel','','ghost')+(ed.id?B('archive',ed.status==='Archived'?'Move to drafts':'Archive','archive','ghost'):'')+'</div><div class="group">'+B('save','Save draft','file-pen-line')+B('publish','Publish in demo','check','green')+'</div><div id="error" role="alert" class="error"></div></div>';
  document.querySelectorAll('[data-field]').forEach(el=>{el.oninput=()=>{let key=el.dataset.field;ed[key]=el.value;dirty=true;revised(key);
  $('#error').textContent='';update()}});
  $('#upload').onchange=e=>fileUpload(e.target,doc);update();reviewUI()
@@ -302,16 +304,35 @@ function update(){
   }
  }
 }
-let note={letter:'This issue will appear in Newsletters and the Document Library.',photo:'Albums are grouped by category and year.',obit:'Full notices stay separate from the name and year roll.',page:'Click the outlined title or text in the preview to edit it directly. The layout stays fixed.',doc:'This file will appear in the Document Library.'};
+const year=ed.date?.slice(0,4)||'…'
+let note={letter:'Sample site › Newsletters › '+year+' · Also listed in the Document Library.',photo:'Sample site › Photo albums › '+albumLabel(ed,lang)+' › '+year,event:'Sample site › Events › '+year+'. To announce it in News, add a separate announcement.',obit:tr('Sample site › Obituaries. The name and year roll is managed separately.','Aperçu › Avis de décès. Le répertoire des noms et des années est géré séparément.'),page:'Click the outlined title or text in the preview to edit it directly. The layout stays fixed.',doc:'This file will appear in the Document Library.'};
  $('#explain').textContent=(note[ed.kind]||'Both languages use the same date and photo.')+(!ed.fr||!ed.translation?'  French content is incomplete.':'')
 }
+function publicLink(raw){
+ if(!raw||!/^https:\/\/[^\s\\]+$/i.test(raw))return ''
+ try{const u=new URL(raw);return u.hostname&&!u.username&&!u.password?u.href:''}catch{return ''}
+}
+function albumLabel(r,l){
+ const v=r.category||'Miscellaneous'
+ return l==='fr'?({Gaggles:'Rencontres',Reunions:'Retrouvailles','Group photos':'Photos de groupe',Miscellaneous:'Divers'}[v]||v):v
+}
+function tribute(r,l,photo){
+ const trb=(a,b)=>l==='fr'?b:a
+ const date=d=>d&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))?new Intl.DateTimeFormat(l+'-CA',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z')):''
+ const dates=[date(r.birth)&&trb('Date of birth · ','Date de naissance · ')+date(r.birth),date(r.date)&&trb('Date of death · ','Date de décès · ')+date(r.date)].filter(Boolean)
+ const href=publicLink(r.url)
+ const picture=photo?'<img src="'+esc(photo)+'" alt="">':''
+ return '<div class="pad"><div class="eyebrow">'+trb('In Remembrance','En mémoire')+'</div><h2>'+esc(r[l]||trb('Full name','Nom complet'))+'</h2><div class="tribute '+(r.portrait==='Left'?'side':'')+'">'+picture+'<div class="life">'+dates.join('<br>')+'</div><p>'+esc(trb(r.body,r.translation)||trb('Your tribute will appear here.','Votre hommage paraîtra ici.'))+'</p>'+(href?'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+trb('Read the original obituary','Lire l’avis de décès original')+' ↗</a>':'')+(r.closing==='Omit'?'':'<p class="motto">'+trb('Rest in Peace, Friends Forever','Reposez en paix, amis pour toujours')+'</p>')+'</div></div>'
+}
 function article(r,l){
+ if(r.kind==='obit')return tribute(r,l,assets[r.photo]||r.photo)
+
  if(r.kind==='memory')return '<div class="pad"><strong>'+esc(r.en)+'</strong>'+(rollYear(r)?' · '+esc(rollYear(r)):'')+'</div>'
  let t=(en,fr)=>tr(en,fr,l),photo=assets[r.photo]||r.photo, extra='';
 
  const img=photo&&r.layout!=='Hide photo'?'<img alt="" src="'+photo+'">':'';
- const details=[r.date,r.venue,r.year,r.sizes,r.category].filter(Boolean).map(esc).join(' · ');
- return '<div class="mini"><img alt="" src="'+assets[season]+'"><b>SUPRAD Oldtimers</b></div><div class="pad"><div class="eyebrow">'+kinds[r.kind][l==='en'?0:3]+'</div><h2 style="text-align:'+(r.align==='Centre'?'center':'left')+'">'+esc(r[l]||t('Untitled','Titre à compléter'))+'</h2><div class="small">'+details+'</div>'+extra+(r.layout==='Below text'?'':img)+'<p style="margin-top:12px;font-size:'+(r.textSize==='Large'?'1.35rem':'1.08rem')+'">'+esc(t(r.body,r.translation)||t('Your text will appear here.','Texte à compléter.'))+'</p>'+(r.layout==='Below text'?img:'')+(r.file?'<p class="line"><a href="'+r.file+'" download="'+esc(r.filename)+'">'+esc(r.filename)+'</a></p>':'')+(r.url?'<p class="line small">'+esc(r.url)+'</p>':'')+'</div>'
+ const details=[r.date,r.venue,r.year,r.sizes,r.kind==="photo"?albumLabel(r,l):r.kind==="doc"?r.category:""].filter(Boolean).map(esc).join(' · ');
+ return '<div class="mini"><img alt="" src="'+assets[season]+'"><b>SUPRAD Oldtimers</b></div><div class="pad"><div class="eyebrow">'+kinds[r.kind][l==='en'?0:3]+'</div><h2 style="text-align:'+(r.align==='Centre'?'center':'left')+'">'+esc(r[l]||t('Untitled','Titre à compléter'))+'</h2><div class="small">'+details+'</div>'+extra+(r.layout==='Below text'?'':img)+'<p style="margin-top:12px;font-size:'+(r.textSize==='Large'?'1.35rem':'1.08rem')+'">'+esc(t(r.body,r.translation)||t('Your text will appear here.','Texte à compléter.'))+'</p>'+(r.layout==='Below text'?img:'')+(r.file?'<p class="line"><a href="'+r.file+'" download="'+esc(r.filename)+'">'+esc(r.filename)+'</a></p>':'')+(publicLink(r.url)?'<p class="line small"><a target="_blank" rel="noopener noreferrer" href="'+esc(publicLink(r.url))+'">'+t('Open photo album','Ouvrir l’album photo')+' ↗</a></p>':'')+'</div>'
 }
 function site(){
  const pub=(a,b)=>tr(a,b,publicLang);const titles={all:'All sections',...Object.fromEntries(Object.entries(kinds).map(([k,v])=>[k,publicLang==='en'?v[0]:v[3]]))};
@@ -319,9 +340,10 @@ function site(){
  function show(){
  let k=$('#section').value,q=$('#siteSearch').value.toLowerCase();
  let rows=records.map(r=>r.status==='Draft'&&r.published?r.published:r).filter(r=>r.status==='Published'&&(k==='all'||k===r.kind||k==='doc'&&r.kind==='letter'||k==='archive'&&r.kind==='memory'&&r.archive==='Yes')&&[r.en,r.fr,r.body,r.translation,rollYear(r),r.year,r.date,r.category].map(fold).join(' ').includes(fold(q)));
- if(k==='photo')rows.sort((a,b)=>b.date.localeCompare(a.date));
+ const group=r=>k==='photo'?albumLabel(r,publicLang)+' · '+r.date.slice(0,4):['event','letter'].includes(k)?r.date.slice(0,4):''
+ if(['photo','letter','event'].includes(k))rows.sort((a,b)=>(k==='photo'?albumLabel(a,publicLang).localeCompare(albumLabel(b,publicLang)):0)||(k==='event'?a.date.localeCompare(b.date):b.date.localeCompare(a.date)));
  if(k==='archive'||k==='memory')rows.sort((a,b)=>a.en.localeCompare(b.en));
- $('#results').innerHTML=rows.map((r,i)=>(k==='photo'&&r.date.slice(0,4)!==rows[i-1]?.date.slice(0,4)?'<h2 class="section">'+esc(r.date.slice(0,4))+'</h2>':'')+'<article class="box sample">'+article(r,publicLang)+(can(r.kind)?'<div style="padding:0 22px 20px">'+B('edit:'+r.id,pub('Edit this entry','Modifier cette fiche'),'pencil')+'</div>':'')+'</article>').join('')||'<div class="box empty">No matching published entries.</div>'
+ $('#results').innerHTML=rows.map((r,i)=>(group(r)&&(!i||group(r)!==group(rows[i-1]))?'<h2 class="section">'+esc(group(r))+'</h2>':'')+'<article class="box sample">'+article(r,publicLang)+(can(r.kind)?'<div style="padding:0 22px 20px">'+B('edit:'+r.id,pub('Edit this entry','Modifier cette fiche'),'pencil')+'</div>':'')+'</article>').join('')||'<div class="box empty">No matching published entries.</div>'
  }
  if(role==='Archive editor')$('#section').value='memory';$('#section').onchange=show;$('#siteSearch').oninput=show;show()
 }
@@ -336,6 +358,13 @@ function commit(status){
 }
 function save(publish){if(loading){toast('Please wait for the attachment.');return}
  let error=t=>{$('#error').textContent=t};if(!ed.en.trim())return error(ed.kind==='memory'?'Enter a name.':'Enter an English title or name first.');
+ if(ed.url&&!publicLink(ed.url))return error(tr('Enter a valid https:// link without login details.','Entrez un lien https:// valide sans identifiants.'))
+ if(ed.kind==='obit'){
+ const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Toronto'})
+ if(ed.birth&&ed.date&&ed.birth>ed.date)return error(tr('Birth cannot be after death.','La naissance ne peut pas suivre le décès.'))
+ if(ed.birth>today||ed.date>today)return error(tr('Check the dates. Future dates are not allowed.','Vérifiez les dates. Les dates futures ne sont pas permises.'))
+ if(publish&&!ed.date)return error(tr('Enter the date of death.','Indiquez la date de décès.'))
+ }
  if(ed.kind==='memory'){
  ed.en=ed.en.trim();ed.fr=ed.en;ed.yearLabel=ed.yearLabel.trim()
  if(!validYear(ed.yearLabel))return error('Use a year, a year range or leave blank.')
@@ -375,7 +404,7 @@ document.addEventListener('click',e=>{
  case 'publicLang':{const old=$('#section').value,q=$('#siteSearch').value;publicLang=v;site();$('#section').value=old;$('#siteSearch').value=q;$('#section').onchange();break}
  case 'season':season=v;writeState();go('home');break;
  case 'cancel':go(view);break;
- case 'remove':ed.photo=ed.file=ed.filename='';$('#upload').value='';dirty=true;update();break;
+ case 'remove':ed.photo=ed.file=ed.filename='';$('#upload').value='';dirty=true;revised('photo');update();break;
  case 'publish':save(true);break;
  case 'save':save(false);break;
  case 'confirmPublish':commit('Published');break;

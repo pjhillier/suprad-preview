@@ -144,7 +144,7 @@ function catalogue(){
  add(b,'strong',p.title)
  add(b,'span',(choicesFor(p).length?choicesFor(p).length+' couleurs proposées':p.colour)+(p.sizes.length?' · '+p.sizes[0]+'–'+p.sizes.at(-1):''),'meta')
  const price=add(b,'span',money(p.cents),'price')
- add(price,'span',p.status==='Essai'?'Voir les détails':p.status==='Fournisseur'?'Chez le fournisseur':p.status,'flag')
+ add(price,'span',p.sku==='COIN'?'Sur demande':p.link?'Fournisseur':p.status==='Essai'?'Voir les détails':p.status==='Fournisseur'?'Chez le fournisseur':p.status,'flag')
  }
  $('#amount').textContent=list.length+' '+(list.length===1?'article':'articles')
  if(!list.length)add(items,'p','Aucun article dans cette catégorie pour le moment.')
@@ -180,6 +180,11 @@ function choose(p){
  add(left,'small',p.image===13?'Photo de l’Association.':'Modèle proposé. Les couleurs et les motifs peuvent varier.')
  add(right,'div',money(p.cents)+' CAD','cost')
  add(right,'p',p.description)
+ if(p.sku==='COIN'){
+   const a=add(right,'a','Se renseigner sur la pièce commémorative','btn')
+   a.href='../association/contact/index.html#kit'
+   add(right,'small','L’Association s’occupe de cette pièce. Le formulaire d’essai n’envoie aucun message.')
+ }
  
  const options=choicesFor(p)
  if(options.length){
@@ -204,7 +209,7 @@ function choose(p){
  add(left,'small','Sélectionnez une teinte pour voir un aperçu. Couleurs et tailles à confirmer.','fabrichelp').setAttribute('role','status')
  }else add(right,'strong',p.colour)
  if(p.format)add(right,'p',p.format)
- const available=['Essai','Sur demande'].includes(p.status)
+ const available=p.sku!=='COIN'&&['Essai','Sur demande'].includes(p.status)
  let size='',qty=1
  if(p.sizes.length){
  add(right,'div','Taille')
@@ -217,7 +222,7 @@ function choose(p){
  if(available)countbox(right,1,n=>qty=n)
  const msg=add(right,'div','','error');msg.setAttribute('role','alert')
  if(available){
- action(right,'Ajouter au panier',()=>{
+ action(right,'Ajouter au panier d’essai',()=>{
  if(options.length&&!colour){msg.textContent='Veuillez choisir une couleur.';left.querySelector('input[name=garment]').focus();return}
  if(p.sizes.length&&!size){msg.textContent='Choisissez d’abord une taille.';return}
  const key=p.sku+'|'+size+'|'+colour,n=(cart.get(key)?.qty||0)+qty
@@ -228,8 +233,8 @@ function choose(p){
  }else if(p.status==='À venir')add(right,'p','À venir · Les commandes ne sont pas encore ouvertes.','note')
  if(p.link&&options.length)add(right,'small','Votre sélection reste ici. Choisissez de nouveau vos options sur le site du fournisseur.','fabrichelp')
  if(p.link&&p.status!=='À venir'){
- const a=add(right,'a','Voir sur '+new URL(p.link).hostname.replace(/^www\./,''),available?'secondary':'btn')
- a.href=p.link;a.target='_blank';a.rel='noopener noreferrer'
+ const a=add(right,'a','Voir la fiche du fournisseur ↗','btn')
+ a.href=p.link;a.target='_blank';a.rel='noopener noreferrer';right.querySelector('.cost').after(a)
  add(right,'small','La fiche du fournisseur s’ouvre dans un nouvel onglet. Vérifiez le modèle, le prix et les options sur ce site.'+(!options.length&&p.sizes.length?' Choisissez de nouveau votre taille sur son site.':''))
  }
  action(right,'Retour au catalogue',()=>dialog.close(),'secondary')

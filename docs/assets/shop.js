@@ -144,7 +144,7 @@ function catalogue(){
  add(b,'strong',p.title)
  add(b,'span',(choicesFor(p).length?choicesFor(p).length+' proposed colours':p.colour)+(p.sizes.length?' · '+p.sizes[0]+'–'+p.sizes.at(-1):''),'meta')
  const price=add(b,'span',money(p.cents),'price')
- add(price,'span',p.status==='Sample'?'View details':p.status==='Supplier'?'Supplier item':p.status,'flag')
+ add(price,'span',p.sku==='COIN'?'Ask the Association':p.link?'Supplier':p.status==='Sample'?'View details':p.status==='Supplier'?'Supplier item':p.status,'flag')
  }
  $('#amount').textContent=list.length+' '+(list.length===1?'item':'items')
  if(!list.length)add(items,'p','No items in this category at present.')
@@ -180,6 +180,11 @@ function choose(p){
  add(left,'small',p.image===13?'Association photograph.':'Concept artwork. Actual colours and decoration may differ.')
  add(right,'div',money(p.cents)+' CAD','cost')
  add(right,'p',p.description)
+ if(p.sku==='COIN'){
+   const a=add(right,'a','Ask about the anniversary coin','btn')
+   a.href='../association/contact/index.html#kit'
+   add(right,'small','The Association handles this coin separately. The enquiry form is a preview and does not send messages.')
+ }
  
  const options=choicesFor(p)
  if(options.length){
@@ -204,7 +209,7 @@ function choose(p){
  add(left,'small','Select a shade to preview it. Colours and sizes subject to confirmation.','fabrichelp').setAttribute('role','status')
  }else add(right,'strong',p.colour)
  if(p.format)add(right,'p',p.format)
- const available=['Sample','By request'].includes(p.status)
+ const available=p.sku!=='COIN'&&['Sample','By request'].includes(p.status)
  let size='',qty=1
  if(p.sizes.length){
  add(right,'div','Size')
@@ -217,7 +222,7 @@ function choose(p){
  if(available)countbox(right,1,n=>qty=n)
  const msg=add(right,'div','','error');msg.setAttribute('role','alert')
  if(available){
- action(right,'Add to basket',()=>{
+ action(right,'Add to trial basket',()=>{
  if(options.length&&!colour){msg.textContent='Please choose a colour.';left.querySelector('input[name=garment]').focus();return}
  if(p.sizes.length&&!size){msg.textContent='Choose a size first.';return}
  const key=p.sku+'|'+size+'|'+colour,n=(cart.get(key)?.qty||0)+qty
@@ -228,8 +233,8 @@ function choose(p){
  }else if(p.status==='Coming soon')add(right,'p','Coming soon · Orders are not yet open.','note')
  if(p.link&&options.length)add(right,'small','Your selection stays here. Choose your options again on the supplier’s site.','fabrichelp')
  if(p.link&&p.status!=='Coming soon'){
- const a=add(right,'a','View at '+new URL(p.link).hostname.replace(/^www\./,''),available?'secondary':'btn')
- a.href=p.link;a.target='_blank';a.rel='noopener noreferrer'
+ const a=add(right,'a','View supplier listing ↗','btn')
+ a.href=p.link;a.target='_blank';a.rel='noopener noreferrer';right.querySelector('.cost').after(a)
  add(right,'small','Opens the supplier’s listing in a new tab. Confirm the design, price and options there.'+(!options.length&&p.sizes.length?' Select your size again on their site.':''))
  }
  action(right,'Return to catalogue',()=>dialog.close(),'secondary')

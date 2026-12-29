@@ -4,9 +4,9 @@ document.documentElement.lang=t('en-CA','fr-CA')
 const root=t('../','../fr/')
 $('home').href=root+'index.html';$('home').textContent=t('Home','Accueil')
 $('language').textContent=t('Français','English')
-$('tag').textContent=t('Christmas review · 0.5.1','Version de Noël · 0.5.1')
+$('tag').textContent=t('Website review · 0.5.2','Version à l’essai · 0.5.2')
 $('name').textContent=t('Admin Interface','Interface d’administration')
-$('intro').textContent=t('Practice with fictional examples. No account, message or order is created. Leaving a tab clears that exercise.','Utilisez les exemples fictifs. Aucun compte, message ou achat ne sera créé. Changer d’onglet réinitialise l’exercice.')
+$('intro').textContent=t('Anyone with the preview link can try this demo. Use fictional examples only. No account, message or order is created. Leaving a tab clears that exercise.','Toute personne qui a le lien peut essayer cette démo. Utilisez uniquement des exemples fictifs. Aucun compte, message ou achat ne sera créé. Changer d’onglet réinitialise l’exercice.')
 $('back').textContent=t('← Open the practice dashboard','← Ouvrir le tableau de bord d’essai (en anglais)')
 const tabs={news:t('What’s new','Nouveautés'),translate:t('Translation','Traduction'),accounts:t('Accounts & roles','Comptes et rôles'),documents:t('File checks','Vérification'),guide:t('Volunteer guide','Guide pratique')}
 const panel=$('panel')
@@ -26,6 +26,8 @@ for(const [k,name] of Object.entries(tabs)){
 window.onhashchange=()=>openTab(location.hash.slice(1))
 function news(){
  const cards=[
+ [t('Obituaries','Avis de décès'),t('Try a fictional tribute with dates, a photo and a link to a public notice. Check both languages.','Essayez un hommage fictif avec des dates, une photo et un lien vers un avis public. Vérifiez les deux langues.'),'index.html#obituaries',t('Try an obituary','Créer un avis (en anglais)')],
+ [t('Where will it appear?','Où trouver la publication?'),t('Choose Sample site, then a section. Newsletters use the issue year, albums use the group and year, and events have their own section. News announcements are separate.','Dans Sample site, choisissez une rubrique. Les bulletins sont classés par année, les albums par groupe et par année, et les activités ont leur propre rubrique. Les annonces sont distinctes.'),'index.html',t('Open the dashboard','Ouvrir le tableau de bord (en anglais)')],
  [t('Remembrance roll','Répertoire des noms'),t('Try the revised name and year import. Paste the four Excel columns together or choose a CSV. Obituaries are separate.','Essayez l’importation des noms et des années. Collez les quatre colonnes Excel ensemble ou choisissez un fichier CSV. Les avis de décès restent séparés.'),'index.html#roll',t('Try the importer','Essayer l’importation (en anglais)')],
  [t('01 · Choose your colours','01 · Choisir une couleur'),t('Try all four shades on eight garments and caps. Add two colours of the same shirt to the trial basket. Supplier stock and prices remain unconfirmed.','Essayez quatre teintes sur huit vêtements et casquettes. Ajoutez deux couleurs du même chandail au panier. Les stocks et les prix restent à confirmer.'),root+'shop/index.html',t('Visit the Kit Shop','Visiter la boutique')],
  [t('02 · Review a translation','02 · Réviser une traduction'),t('Try an announcement in either direction. Check what happens when you change the source after approval. The examples are prewritten.','Essayez une annonce dans les deux sens. Modifiez la source après approbation et observez le statut. Les exemples sont préétablis.'),'#translate',tabs.translate],
