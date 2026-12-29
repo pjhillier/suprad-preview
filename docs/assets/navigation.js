@@ -49,9 +49,48 @@ document.addEventListener('click',e=>{
  setMenu(false)
 })
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenus();setMenu(false)}})
-function size(large){document.documentElement.classList.toggle('large',large);$('#size').setAttribute('aria-pressed',large);$('#size').lastChild.textContent=large?' Standard text':' Larger text'}
-try{size(localStorage.getItem('suprad-large')==='yes')}catch{}
-$('#size').onclick=()=>{const large=!document.documentElement.classList.contains('large');size(large);try{localStorage.setItem('suprad-large',large?'yes':'no')}catch{}}
+;(()=>{
+ const trigger=document.querySelector('#size,#font')
+ if(!trigger)return
+ const root=document.documentElement,fr=root.lang.startsWith('fr'),t=(en,frText)=>fr?frText:en
+ let scale=0,contrast=false
+ try{
+  scale=Number(localStorage.getItem('suprad-scale')??(localStorage.getItem('suprad-large')==='yes'?1:0))
+  contrast=localStorage.getItem('suprad-contrast')==='yes'
+ }catch{}
+ if(![0,1,2].includes(scale))scale=0
+ const name=t('Reading options','Options de lecture')
+ trigger.textContent='Aa · '+name
+ trigger.removeAttribute('aria-pressed')
+ trigger.setAttribute('aria-expanded','false')
+ trigger.setAttribute('aria-controls','read-panel')
+ const panel=document.createElement('section')
+ panel.id='read-panel';panel.hidden=true;panel.setAttribute('aria-label',name)
+ panel.innerHTML='<div class="wrap"><fieldset><legend>'+t('Text size','Taille du texte')+'</legend></fieldset><button type="button" id="hi">'+t('High contrast','Contraste élevé')+'</button><button type="button" id="print-page">'+t('Print page','Imprimer la page')+'</button><button type="button" id="close-reading">'+t('Done','Terminé')+'</button></div>'
+ trigger.closest('.utility,.shophead').after(panel)
+ const buttons=[t('Standard','Normale'),t('Large','Grande'),t('Extra large','Très grande')].map((label,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=label
+  b.onclick=()=>{scale=i;apply(true)};panel.querySelector('fieldset').append(b);return b
+ })
+ const hi=panel.querySelector('#hi')
+ function apply(save){
+  root.classList.toggle('large',!!scale);root.classList.toggle('xl',scale===2);root.classList.toggle('contrast',contrast)
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===scale))
+  hi.setAttribute('aria-pressed',contrast)
+  if(save)try{localStorage.setItem('suprad-scale',scale);localStorage.setItem('suprad-contrast',contrast?'yes':'no')}catch{}
+ }
+ function togglePanel(open){
+  panel.hidden=!open;trigger.setAttribute('aria-expanded',open)
+  if(open)buttons[scale].focus();else trigger.focus()
+ }
+ hi.onclick=()=>{contrast=!contrast;apply(true)}
+ trigger.onclick=()=>togglePanel(panel.hidden)
+ panel.querySelector('#close-reading').onclick=()=>togglePanel(false)
+ panel.onkeydown=e=>{if(e.key==='Escape')togglePanel(false)}
+ panel.querySelector('#print-page').onclick=()=>window.print()
+ apply(false)
+})()
+
 const filter=$('#filter'),expand=$('#expand')
 const panels=[...document.querySelectorAll('article details')]
 if(expand)expand.onclick=()=>{const open=expand.textContent==='Expand all';for(const p of panels)p.open=open;expand.textContent=open?'Collapse all':'Expand all'}

@@ -4,7 +4,7 @@ document.documentElement.lang=t('en-CA','fr-CA')
 const root=t('../','../fr/')
 $('home').href=root+'index.html';$('home').textContent=t('Home','Accueil')
 $('language').textContent=t('Français','English')
-$('tag').textContent=t('Website review · 0.5.2','Version à l’essai · 0.5.2')
+$('tag').textContent=t('Website review · 0.5.3','Version à l’essai · 0.5.3')
 $('name').textContent=t('Admin Interface','Interface d’administration')
 $('intro').textContent=t('Anyone with the preview link can try this demo. Use fictional examples only. No account, message or order is created. Leaving a tab clears that exercise.','Toute personne qui a le lien peut essayer cette démo. Utilisez uniquement des exemples fictifs. Aucun compte, message ou achat ne sera créé. Changer d’onglet réinitialise l’exercice.')
 $('back').textContent=t('← Open the practice dashboard','← Ouvrir le tableau de bord d’essai (en anglais)')
@@ -26,6 +26,8 @@ for(const [k,name] of Object.entries(tabs)){
 window.onhashchange=()=>openTab(location.hash.slice(1))
 function news(){
  const cards=[
+ [t('Website health','État du site'),t('Review missing files, pending translations and older events in practice content. Hosting checks remain unknown.','Repérez les fichiers manquants, les traductions à réviser et les activités passées dans les exemples. L’état de l’hébergement reste inconnu.'),'index.html#health',t('Review checks','Vérifier les exemples (en anglais)')],
+ [t('Reading options','Options de lecture'),t('Choose a text size, try high contrast or print a page. Your display choices are saved in this browser when available.','Choisissez la taille du texte, activez le contraste élevé ou imprimez une page. Le navigateur conserve vos préférences si possible.'),root+'index.html',t('Try the homepage','Voir la page d’accueil')],
  [t('Obituaries','Avis de décès'),t('Try a fictional tribute with dates, a photo and a link to a public notice. Check both languages.','Essayez un hommage fictif avec des dates, une photo et un lien vers un avis public. Vérifiez les deux langues.'),'index.html#obituaries',t('Try an obituary','Créer un avis (en anglais)')],
  [t('Where will it appear?','Où trouver la publication?'),t('Choose Sample site, then a section. Newsletters use the issue year, albums use the group and year, and events have their own section. News announcements are separate.','Dans Sample site, choisissez une rubrique. Les bulletins sont classés par année, les albums par groupe et par année, et les activités ont leur propre rubrique. Les annonces sont distinctes.'),'index.html',t('Open the dashboard','Ouvrir le tableau de bord (en anglais)')],
  [t('Remembrance roll','Répertoire des noms'),t('Try the revised name and year import. Paste the four Excel columns together or choose a CSV. Obituaries are separate.','Essayez l’importation des noms et des années. Collez les quatre colonnes Excel ensemble ou choisissez un fichier CSV. Les avis de décès restent séparés.'),'index.html#roll',t('Try the importer','Essayer l’importation (en anglais)')],
@@ -128,6 +130,10 @@ function guide(){
  ['Préparer une traduction avec ChatGPT','Utilisez la consigne ci-dessous uniquement si l’Association autorise ce service. Retirez les noms privés, les courriels et les renseignements familiaux. Remplacez-les par des repères. Ne joignez aucun PDF. Rétablissez les repères et les liens dans l’éditeur.'],
  ['Réviser et enregistrer','Comparez les deux onglets. Vérifiez les noms, les dates, les grades et les liens avec une personne francophone. Cochez la case de révision. Enregistrez le brouillon, puis vérifiez l’aperçu. La publication d’essai reste locale.'],
  ['Mettre les archives à jour','Dans Archive editor, choisissez Import records. Collez une ou quatre colonnes Excel, ou utilisez un CSV avec les colonnes Nom et Année. Les en-têtes sont facultatifs. Si l’année manque, laissez la case vide. Vérifiez les doublons avant d’importer les brouillons. Les avis de décès restent séparés. Conservez la feuille originale.'],
+ ['Réutiliser une fiche','Ouvrez une fiche et choisissez Copy saved entry. Vérifiez la date et ajoutez les pièces jointes. Après publication, choisissez Prepare news draft pour préparer une annonce.'],
+ ['Vérifier le site','Dans Website health, choisissez Review pour corriger un exemple. Les vérifications indiquées comme inconnues exigent des données de l’hébergeur. Ne saisissez aucun mot de passe ici.'],
+ ['Rétablir une version','Ouvrez Revision history pour rétablir une version. Pour récupérer une fiche archivée, choisissez All my content, Archived, Edit puis Move to drafts. Vérifiez les deux langues avant de publier de nouveau.'],
+ ['Assurer la relève','Confiez à l’Association la liste des rôles, des contacts de récupération et des responsables des albums. Vérifiez qu’une autre personne autorisée peut se connecter et restaurer une sauvegarde sur une copie distincte. Retirez les accès temporaires après le transfert.'],
  ['Signaler un problème','Répondez au courriel de consultation avec le lien, la langue, l’appareil et le résultat attendu. Les formulaires de démonstration n’envoient rien.']
  ]:[
  ['Try the dashboard','Open the practice dashboard. Choose Website manager, then Create new. Only use fictional details. Changes stay in your browser. Avoid saving practice data on a shared computer.'],
@@ -135,9 +141,22 @@ function guide(){
  ['Use ChatGPT for a translation','Use the prompt below only if the Association approves the service. Remove private names, emails and family details. Use placeholders. Paste approved text only. Never attach a member list or PDF. Restore details and links in the editor.'],
  ['Review and save','Compare both language tabs. Ask a fluent reviewer to check names, ranks, dates, links and meaning. Check the review box. Save a draft and check the preview. Publishing in the demo changes the local practice view only.'],
  ['Update the archive','Select Archive editor and Import records. Paste one or four columns from Excel or choose a CSV with Name and Year. Headings are optional. Leave unknown years blank. Review duplicates before adding drafts. Keep your original spreadsheet. The website manager handles full tributes under Obituaries.'],
+ ['Reuse an entry','Edit an existing event, newsletter, album, document or announcement. Choose Copy saved entry. Check the new date and replace any attachments. After publishing, use Prepare news draft to announce a saved item.'],
+ ['Check website health','Open Website health. Select Review to fix a practice entry. Unknown hosting checks need evidence from the hosting account. Never enter passwords here.'],
+ ['Recover an edit','Use Revision history to restore an earlier version. For an archived item, choose All my content, filter by Archived, then Edit and Move to drafts. Verify both languages before publishing again.'],
+ ['Hand over safely','Keep a list of roles, recovery contacts and album owners with the Association. Verify that a second administrator can sign in and restore a backup on a separate copy. Remove temporary access only after handover.'],
  ['Report an issue','Reply to the review email with the page link, language, device and what you expected. The demonstration forms do not send messages.']]
  const prompt=t('Translate this approved public text into Canadian French for SUPRAD veterans and families. Preserve names, placeholders, links, ranks and dates. Use Canadian military terminology. Give the title and body separately. Flag uncertainties. Do not add facts or translate attachments.','Traduisez ce texte public approuvé en anglais canadien pour les vétérans de SUPRAD et leurs familles. Conservez les noms, les repères, les liens, les grades et les dates. Employez la terminologie militaire canadienne. Séparez le titre et le texte. Signalez les incertitudes. N’ajoutez aucun fait et ne traduisez pas les pièces jointes.')
  panel.innerHTML+=steps.map(([title,body],i)=>'<details '+(!i?'open':'')+'><summary>'+(i+1)+' · '+title+'</summary><p>'+body+'</p>'+(i===2?'<textarea readonly id="prompt" aria-label="ChatGPT">'+prompt+'</textarea><button id="copy">'+t('Copy prompt','Copier la consigne')+'</button>':'')+'</details>').join('')
+ const print=document.createElement('button')
+ print.textContent=t('Print the complete guide','Imprimer le guide complet')
+ print.onclick=()=>{
+  const closed=[...panel.querySelectorAll('details:not([open])')]
+  closed.forEach(el=>el.open=true)
+  window.addEventListener('afterprint',()=>closed.forEach(el=>el.open=false),{once:true})
+  window.print()
+ }
+ panel.querySelector('h2').after(print)
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(prompt);$('copy').textContent=t('Copied','Copié')}catch{$('prompt').select();$('copy').textContent='Ctrl+C / ⌘C'}}
 }
 openTab(location.hash.slice(1),false)

@@ -18,6 +18,7 @@
 @media(max-width:760px){.top{display:grid;grid-template-columns:auto minmax(0,1fr)}.top .row:last-child{justify-content:flex-end}.top .demo{display:none}.top #role{width:100%;max-width:240px;font-size:16px;min-width:0}.hero{min-height:182px}.hero img{object-position:61% center}.hero:before{background:linear-gradient(90deg,#082d2af7,#082d2a44)}.top button,button,input,select,textarea{touch-action:manipulation}#rail{width:min(295px,88vw);padding-bottom:55px}.hero h1{font-size:33px}.bottom{padding-bottom:calc(14px + env(safe-area-inset-bottom))}.top #storage{display:none}main{margin-bottom:65px}.listrow>div:first-child{min-width:0}#preview [contenteditable]{-webkit-user-select:text;user-select:text}} .reviewlinks{display:flex;align-items:center;flex-wrap:wrap;gap:14px;background:#e5efe9;padding:18px;border-radius:12px;margin-top:18px}.reviewlinks div{flex:1 1 240px}.reviewlinks a{background:#15443c;color:white;border-radius:7px;text-decoration:none;padding:12px 18px;font-weight:650}.reviewlinks a:hover{background:#265f54}.svtools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.svtools a,.svbox a{color:#11463c;text-underline-offset:4px;font-weight:650}.svtools a{padding:10px 12px;border:1px solid #9cb4a9;border-radius:8px;background:white}.svbox{padding:14px;background:#e9f0ea;border-radius:8px}.svbox input[type=checkbox]{width:20px;height:20px;display:inline;vertical-align:middle}.svbox label{margin-block:12px}.svbox a{display:inline-block;padding:7px 0}.listrow .small{overflow-wrap:anywhere}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #b57b1c;outline-offset:3px}@media(max-width:760px){.reviewlinks{gap:8px;padding:12px}.reviewlinks a,.svtools a{flex:1 1 42%;padding:10px 5px;font-size:16px;text-align:center}.svtools{gap:8px}.svbox{padding:10px}}
 .rollRows{max-height:55vh;overflow:auto;margin-bottom:18px}.rollRows label{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #dde4df;margin:0}.rollRows label span{flex:1;overflow-wrap:anywhere}.rollRows input[type=checkbox]{width:22px;height:22px;flex:none}.rollRows b{font-size:1rem}.rollRows label:has(:not(input:checked):is(input)){background:#fff2d6}.rollRows small{display:block}#pasteRoll{min-height:95px}#review{padding-bottom:110px}#review .bottom{flex-wrap:wrap}#rollCount{font-size:16px}#csv{min-width:0;max-width:100%} .tribute{overflow-wrap:anywhere;display:flow-root}.sample .tribute img{display:block;width:auto;max-width:100%;height:auto;max-height:275px;margin:0 auto 16px;border-radius:8px}.tribute .life{font-weight:600;color:#345951}.tribute .motto{clear:both;border-top:1px solid #b8cec4;margin:20px 0 0;padding:15px 0 0;color:#174c3c;font:italic 1.2rem Georgia,serif;text-align:center}.tribute a{display:inline-block;padding:8px 0;text-decoration:underline}.sample{container-type:inline-size;min-width:0;overflow-wrap:anywhere}
 @container (min-width:375px){.sample .tribute.side img{float:left;margin:0 18px 12px 0;max-width:36%}}
+ .assist{padding:12px 15px;margin:12px 0;background:#edf4ef;color:#143d33;border-radius:8px}.assist summary,.task summary{font-weight:700;cursor:pointer;padding:6px 0}.assist a,.task a{text-decoration:underline}.assist ol{padding-left:23px}.assist ul{list-style:none;padding:0;margin:6px 0}.assist .pending{color:#824210}.task{border-bottom:1px solid #d6dfd8;overflow-wrap:anywhere}.task p{margin:5px 0 10px}.task>div{flex:1 1 250px}.tasks{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.tasks button{min-height:44px}#checklist li{padding:2px 0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #be7218;outline-offset:3px}
 </style></head>
 <body><div id="shade"></div><aside id="rail"></aside><div id="app"><div class="top between" id="top"></div><main id="main"><div class="hero"><img src="winter.webp" alt=""><div><div class="eyebrow">SUPRAD Oldtimers Association</div><h1>Admin Interface</h1></div></div>
 <div class="section"><h2>Admin Interface</h2></div>
@@ -64,7 +65,7 @@ function storageError(){
 function init(){
  seed();
  let started=false;
- function done(){if(started)return;started=true;if(location.hash==='#obituaries'&&can('obit'))view='obit';if(location.hash==='#roll'){role='Archive editor';view='import'}render()}
+ function done(){if(started)return;started=true;if(location.hash==='#health')view='health';if(location.hash==='#obituaries'&&can('obit'))view='obit';if(location.hash==='#roll'){role='Archive editor';view='import'}render()}
  setTimeout(done,1600);
  try{
  const open=indexedDB.open('SUPRAD-mobile-v2-'+location.pathname,1);
@@ -211,14 +212,65 @@ function modal(title,html){let d=$('#pop');d.innerHTML='<div class="between"><h2
 function leave(){if(dirty&&!confirm('Discard your unsaved edits?'))return false;dirty=false;ed=null;return true}
 function closeMenu(){document.body.classList.remove('menu')}
 function go(v){if(!leave())return;view=v;query='';statusFilter='';render()}
+function issues(){
+ const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Toronto'})
+ const active=visible().filter(r=>r.status!=='Archived'),flags=[]
+ for(const r of active){
+  const flag=(title,help)=>flags.push({r,title,help})
+  if(r.kind!=='memory'&&bilingual(r)!=='Bilingual')flag('Language review','Check the English and French tabs, then tick the review box.')
+  if(r.kind==='event'&&r.date&&r.date<today)flag('Past event','Review the event date. Archive the entry if it is no longer needed.')
+  if(['letter','doc'].includes(r.kind)&&!r.file)flag('Missing PDF','Attach one sample PDF for both languages.')
+  if(r.kind==='photo'&&!r.photo&&!publicLink(r.url))flag('Missing album','Add an image or an HTTPS album link.')
+  if(r.url&&!publicLink(r.url))flag('Link format','Check the HTTPS address before sharing.')
+  if(r.kind==='memory'&&active.some(o=>o.kind==='memory'&&o.id<r.id&&fold(o.en)===fold(r.en)&&rollYear(r)===rollYear(o)))flag('Possible duplicate','Compare both names and years before archiving anything.')
+  if(r.file&&active.some(o=>o.file&&o.id<r.id&&o.file===r.file))flag('Repeated PDF','Check whether this document is already listed. Newsletters also appear in Documents.')
+ }
+ return flags
+}
+function health(){
+ const flags=issues()
+ const checks=[
+ ['Backups and recovery','Check the latest files and database backup and record the last successful restore test on a separate copy.'],
+ ['WordPress updates','Ask the site administrator to check core, plugins and themes. Test changes on staging before release.'],
+ ['Account access','Verify individual logins, two-factor authentication and recovery access. Remove obsolete access after handover.'],
+ ['Site security','Confirm HTTPS, monitoring and the latest scan with the hosting provider. A working page alone cannot verify protection.'],
+ ['Contact delivery','On staging, use a controlled test inbox for each subject. Confirm receipt without contacting members.'],
+ ['Storage and albums','Check hosting space and confirm that the Association has an independent copy of externally hosted photos.']]
+ $('main').innerHTML='<div class="between"><h1>Website health</h1>'+B('go:home','Dashboard','arrow-left')+'</div><p class="tip">Practice mode · These checks cover this browser’s sample content for your role. They do not inspect the live website or visit external links.</p><h2>Items to review ('+flags.length+')</h2><div class="box">'+(flags.map(({r,title,help})=>'<div class="between pad task"><div><strong>'+esc(r.en)+'</strong> · '+title+'<p>'+help+'</p></div>'+B('edit:'+r.id,'Review','pencil')+'</div>').join('')||'<p class="pad">No issues found by these sample checks.</p>')+'</div><div class="section between"><h2>Hosting checks</h2><a href="review.html#documents">Check local documents</a></div><p>Unknown means no monitoring data is connected. Expand a check for next steps.</p><div class="box pad">'+checks.map(([title,help])=>'<details class="task"><summary>'+title+' · Unknown</summary><p>'+help+'</p></details>').join('')+'</div>'
+}
+function stepsForEntry(){
+ const rules=[
+ [ed.en.trim()&&ed.body.trim(),'English title or name and text'],
+ [ed.fr.trim()&&ed.translation.trim(),'French title or name and text'],
+ [ed.date,'Date'],
+ ...(['letter','doc'].includes(ed.kind)?[[ed.file,'One shared PDF']]:[]),
+ ...(ed.kind==='photo'?[[ed.photo||publicLink(ed.url),'Photo or album link']]:[]),
+ ...(ed.url?[[publicLink(ed.url),'HTTPS address format']]:[]),
+ [bilingual(ed)==='Bilingual','Both versions reviewed']]
+ $('#progress').textContent='Before publishing · '+rules.filter(a=>a[0]).length+' of '+rules.length+' complete'
+ $('#checklist').innerHTML=rules.map(([ok,label])=>'<li class="'+(ok?'done':'pending')+'">'+(ok?'✓ ':'○ ')+label+'</li>').join('')
+}
+function extraTools(){
+ const advice={obit:'Use verified dates and a public notice. Add the name and year separately in the remembrance roll.',letter:'Choose the issue date and attach one PDF. It also appears in Documents. Keep the source file in its original language.',doc:'Choose Minutes or Reunions for meeting records. Keep the original PDF in its source language.',photo:'Choose an album group and date. Check that members can open the link without your login.',event:'Choose the event date and venue. Prepare a separate news draft to announce it.',news:'Include the date and where members can find the full item.',page:'Check the page preview. Only the outlined text is editable there.'}
+ return '<details class="assist"><summary>How do I publish this?</summary><p>'+advice[ed.kind]+'</p><ol><li>Complete the English and French tabs. Use fictional content here.</li><li>Check the shared details and preview both versions. Save a draft if you need help.</li><li>Tick the review box. Publish in demo, then open Sample site to verify.</li></ol><a href="review.html#guide" target="_blank" rel="noopener">Volunteer guide</a></details><details class="assist"><summary id="progress">Before publishing</summary><ul id="checklist"></ul></details>'
+}
+function reuseEntry(id,announce){
+ const r=records.find(o=>o.id===+id)
+ if(!r||!can(r.kind)||!can('news')||!leave())return
+ const kind=announce?'news':r.kind
+ ed={kind,en:announce?'New · '+r.en:'Copy · '+r.en,fr:r.fr?(announce?'Nouveau · ':'Copie · ')+r.fr:'',date:new Date().toLocaleDateString('sv-SE',{timeZone:'America/Toronto'}),category:r.category||'General',body:announce?'See '+kinds[r.kind][0]+' for “'+r.en+'”.':r.body,translation:announce?(r.fr?'Consultez la rubrique '+kinds[r.kind][3]+' pour lire « '+r.fr+' ».':''):r.translation,checkedBoth:false}
+ lang='en';dirty=true;render();toast('New draft · Review dates, wording and attachments.')
+}
+
 function render(){
  $('#note').textContent='';closeMenu();window.scrollTo(0,0);
  const item=(k,t,i)=>B('go:'+k,t,i,view===k?'active':'');
- $('#rail').innerHTML='<div class="brand row"><img src="'+assets.crest+'" alt=""><div><strong>SUPRAD</strong><span>Oldtimers Association</span></div></div><div class="eyebrow railgroup">Workspace</div>'+item('home','Admin Interface','layout-dashboard')+item('all','All my content','folders')+'<div class="eyebrow railgroup">Manage</div>'+allowed().map(k=>item(k,kinds[k][0],kinds[k][1])).join('')+(role==='Website manager'?item('seasons','Seasonal banners','sun-snow'):'')+'<div class="railfoot">'+item('accounts','User accounts','circle-help')+item('changes','Revision history','history')+B('storage','Storage options','save')+B('guide','How to use this demo','circle-help')+B('reset','Reset demo','rotate-ccw')+'</div>';
+ $('#rail').innerHTML='<div class="brand row"><img src="'+assets.crest+'" alt=""><div><strong>SUPRAD</strong><span>Oldtimers Association</span></div></div><div class="eyebrow railgroup">Workspace</div>'+item('home','Admin Interface','layout-dashboard')+item('health','Website health','circle-help')+item('all','All my content','folders')+'<div class="eyebrow railgroup">Manage</div>'+allowed().map(k=>item(k,kinds[k][0],kinds[k][1])).join('')+(role==='Website manager'?item('seasons','Seasonal banners','sun-snow'):'')+'<div class="railfoot">'+item('accounts','User accounts','circle-help')+item('changes','Revision history','history')+B('storage','Storage options','save')+B('guide','How to use this demo','circle-help')+B('reset','Reset demo','rotate-ccw')+'</div>';
  $('#top').innerHTML='<div class="row">'+B('menu','Menu','menu','mobile')+'<span class="demo">PRACTICE MODE</span><button id="storage" class="ghost" data-do="storage">'+I('save')+storageLabel()+'</button></div><div class="row">'+B('go:public','Sample site','eye','ghost')+'<select aria-label="Switch demo role" id="role">'+Object.keys(roles).map(r=>'<option value="'+r+'" '+(role===r?'selected':'')+'>'+roles[r][0]+'</option>').join('')+'</select></div>';
  $('#role').onchange=e=>{if(!leave()){e.target.value=role;return}role=e.target.value;go('home')};
  let m=$('main');if(view==='import'){importer();return}
  if(ed){editor();return}
+ if(view==='health'){health();return}
  if(view==='public'){site();return}
  if(view==='accounts'){
  m.innerHTML='<h1>User accounts</h1><div class="box pad"><h2>My profile</h2><p>After signing in to WordPress, choose User accounts, then Change my password. Set the new password in your profile and select Update Profile.</p><h2>Administrator access</h2><p>Administrators can add a user, choose a role and send a password reset link from the WordPress Users screen. An Editor can prepare and publish updates. An Archive editor submits lists for approval.</p><p class="tip">This review copy does not create accounts or accept passwords.</p></div>';return}
@@ -228,14 +280,15 @@ function render(){
  let quick=role==='Website manager'?[['edit:5','Edit welcome page','panels-top-left'],['new:news','Add announcement','newspaper'],['edit:2','Edit newsletter','file-up']]:[['new:memory','Add a name','plus'],['go:memory','Search archive','search'],['import','Import records','file-up']];
  let what=home?'<section class="hero"><img src="'+assets[season]+'" alt=""><div><div class="eyebrow">Website administration</div><h1>Admin Interface</h1>'+B('create','Create new','plus','gold')+'</div><span class="caption">CFS Leitrim · '+season+'</span></section><div class="section between"><h2>Quick actions</h2>'+B('guide','Demo guide','circle-help','ghost')+'</div><div class="actions">'+quick.map(([a,s,i])=>'<button data-do="'+a+'"><span class="tile">'+I(i)+'</span>'+s+I('arrow-up-right')+'</button>').join('')+'</div><div class="section between"><h2>Practice content</h2>'+B('go:all','View all','arrow-right','ghost')+'</div>':'<div class="between heading"><h1>'+title+'</h1>'+B(all?'create':'new:'+view,all?'Create new':'Add '+kinds[view][2].toLowerCase(),'plus','green')+'</div>';
  if(home){
- what=what.replace('</section>','</section><section class="reviewlinks"><div><strong>Website review · 0.5.2</strong><br><small>Public demo. Use fictional names, photos and documents only.</small></div><a href="review.html">What’s new</a><a href="review.html?lang=fr" lang="fr">Nouveautés</a><a href="../index.html" target="_blank" rel="noopener">English ↗</a><a href="../fr/index.html" target="_blank" rel="noopener">Français ↗</a></section>');
+ what=what.replace('</section>','</section><section class="reviewlinks"><div><strong>Website review · 0.5.3</strong><br><small>Public demo. Use fictional names, photos and documents only.</small></div><a href="review.html">What’s new</a><a href="review.html?lang=fr" lang="fr">Nouveautés</a><a href="../index.html" target="_blank" rel="noopener">English ↗</a><a href="../fr/index.html" target="_blank" rel="noopener">Français ↗</a></section>');
  what=what.replace('<div class="section between"><h2>Quick actions','<nav class="svtools" aria-label="Practice tools"><a href="review.html#translate">Translation</a><a href="review.html#accounts">Accounts &amp; roles</a><a href="review.html#documents">File checks</a><a href="review.html#guide">Volunteer guide</a></nav><div class="section between"><h2>Quick actions')
+ what=what.replace('<nav class="svtools"', '<div class="tasks">'+B('go:health','Website health · '+issues().length+' checks to review','circle-help','green')+B('go:changes','Revision history','history')+'</div><nav class="svtools"')
  const set=visible(),drafts=set.filter(r=>r.status==='Draft').length,missing=set.filter(r=>r.kind!=='memory'&&(!r.fr||!r.translation)).length;
  const counts='<div class="group work">'+B('filter:Draft',drafts+(drafts===1?' draft':' drafts'),'file-pen-line')+B('filter:Needs French',missing+(missing===1?' needs French':' need French'),'panels-top-left')+B('import','Import archive','file-up')+'</div>';
  what=what.replace('<div class="section between"><h2>Practice content',counts+'<div class="section between"><h2>Practice content');
  }
  if(view==='doc')what+='<p class="tip">Newsletters appear here automatically. Upload each file only once.</p>';
- if(view==='memory')what+='<div class="tip between">Search by name or year. Import a single column, four columns or a name and year list.'+B('import','Import records','file-up')+'</div>';
+ if(view==='memory')what+='<div class="tip between">Search by name or year. Import a single column, four columns or a name and year list.'+B('import','Import records','file-up')+B('exportRoll','Export published names and years','save')+'</div><p class="small">CSV includes the full published practice roll, regardless of filters. Drafts and archived records are excluded.</p>';
  m.innerHTML=what+(!home?'<div class="between section"><input class="search" type="search" aria-label="Search content" placeholder="Search '+title.toLowerCase()+'…" id="query"><select style="width:auto" aria-label="Filter by status" id="filter"><option value="">All statuses</option><option>Draft</option><option>Published</option><option>Archived</option><option>Needs French</option></select></div>':'')+'<section id="list" class="box"></section><div class="section between"><small>Sample content only · Nothing is saved online.</small>'+B('go:public','View site preview','eye')+'</div>';
  if(!home){$('#query').oninput=e=>{query=e.target.value;list()};$('#filter').onchange=e=>{statusFilter=e.target.value;list()}}list()
 }
@@ -253,7 +306,7 @@ function reviewUI(){
  box.disabled=state==='Translation required'
  box.checked=state==='Bilingual'
  $('#svstate').textContent=state
- box.onchange=()=>{ed.checkedBoth=box.checked;ed.recheck=false;dirty=true;reviewUI()}
+ box.onchange=()=>{ed.checkedBoth=box.checked;ed.recheck=false;dirty=true;reviewUI();stepsForEntry()}
 }
 function revised(key){
  if(['en','body','fr','translation','birth','date','url','portrait','closing','photo','category','venue'].includes(key)){
@@ -280,12 +333,18 @@ function editor(){
  if(ed.kind==='memory')return rollEditor()
  let k=ed.kind,doc=['letter','doc'].includes(k);
  let extra={obit:()=>input('birth',tr('Date of birth (optional)','Date de naissance (facultative)'),'date')+input('url',tr('Obituary link (optional, https://)','Lien vers l’avis de décès (facultatif, https://)'),'url')+input('portrait',tr('Photo position','Position de la photo'),'select',['Centre','Left'])+input('closing',tr('Closing tribute','Formule d’hommage'),'select',['Include','Omit'])+'<small>'+tr('For practice, use https://example.org/notice. On small screens the photo is centred.','Pour l’essai, utilisez https://example.org/notice. Sur les petits écrans, la photo est centrée.')+'</small>',event:()=>input('venue','Venue'),photo:()=>input('category','Album group','select',['Gaggles','Reunions','Group photos','Miscellaneous'])+input('url','Album link (optional)','url'),doc:()=>input('category','Collection','select',['General','Minutes','Reunions','History'])};
- $('main').innerHTML='<div class="between heading"><div><p class="eyebrow">'+role+' · '+(ed.status||'New draft')+'</p><h1>'+(ed.id?'Edit ':'New ')+kinds[k][2].toLowerCase()+'</h1></div>'+B('cancel','Back to list','arrow-left')+'</div><div class="cols"><section class="box pad"><div class="between">'+tabs('language',lang)+'<small>Language of entry</small></div><div class="line">'+input(tr('en','fr'),k==='obit'?tr('Full name','Nom complet'):tr('Title','Titre'))+input(tr('body','translation'),tr('Text','Texte'),'area')+'</div><p class="small">'+(k==='page'?'Type here or directly in the outlined areas of the preview.':'Preview updates as you type. Use both tabs for bilingual entries.')+'</p><div class="svbox"><strong id="svstate" role="status"></strong><label><input id="reviewed" type="checkbox"> I have checked both versions and links</label><a href="review.html#translate" target="_blank" rel="noopener">Try a sample translation ↗</a><br><small>Opens a separate practice example. Your text stays here.</small></div><div class="line"><h3>Shared details</h3><br>'+input('date',k==='obit'?tr('Date of death','Date de décès'):k==='event'?'Event date':k==='letter'?'Issue date':k==='photo'?'Album date':'Date','date')+(extra[k]?.()||'')+(k==='page'?styleControls():'')+'<label>'+(doc?'PDF document':'Photo (optional)')+'<input id="upload" type="file" accept="'+(doc?'application/pdf':'image/jpeg,image/png,image/webp')+'"></label><p class="small">Sample files only. '+(doc?'The same PDF serves both languages.':'JPG, PNG or WebP.')+' Stays on this device.</p><div class="files" id="fileInfo"></div></div></section><section class="preview"><div class="between" style="margin-bottom:12px"><h2>Page preview</h2><span class="pill">Preview · '+lang.toUpperCase()+'</span></div><div class="box sample" id="preview"></div><div class="tip" id="explain"></div></section></div><div class="bottom between"><div>'+B('cancel','Cancel','','ghost')+(ed.id?B('archive',ed.status==='Archived'?'Move to drafts':'Archive','archive','ghost'):'')+'</div><div class="group">'+B('save','Save draft','file-pen-line')+B('publish','Publish in demo','check','green')+'</div><div id="error" role="alert" class="error"></div></div>';
+ $('main').innerHTML='<div class="between heading"><div><p class="eyebrow">'+role+' · '+(ed.status||'New draft')+'</p><h1>'+(ed.id?'Edit ':'New ')+kinds[k][2].toLowerCase()+'</h1></div>'+B('cancel','Back to list','arrow-left')+'</div><div class="cols"><section class="box pad">'+extraTools()+'<div class="between">'+tabs('language',lang)+'<small>Language of entry</small></div><div class="line">'+input(tr('en','fr'),k==='obit'?tr('Full name','Nom complet'):tr('Title','Titre'))+input(tr('body','translation'),tr('Text','Texte'),'area')+'</div><p class="small">'+(k==='page'?'Type here or directly in the outlined areas of the preview.':'Preview updates as you type. Use both tabs for bilingual entries.')+'</p><div class="svbox"><strong id="svstate" role="status"></strong><label><input id="reviewed" type="checkbox"> I have checked both versions and links</label><a href="review.html#translate" target="_blank" rel="noopener">Try a sample translation ↗</a><br><small>Opens a separate practice example. Your text stays here.</small></div><div class="line"><h3>Shared details</h3><br>'+input('date',k==='obit'?tr('Date of death','Date de décès'):k==='event'?'Event date':k==='letter'?'Issue date':k==='photo'?'Album date':'Date','date')+(extra[k]?.()||'')+(k==='page'?styleControls():'')+'<label>'+(doc?'PDF document':'Photo (optional)')+'<input id="upload" type="file" accept="'+(doc?'application/pdf':'image/jpeg,image/png,image/webp')+'"></label><p class="small">Sample files only. '+(doc?'The same PDF serves both languages.':'JPG, PNG or WebP.')+' Stays on this device.</p><div class="files" id="fileInfo"></div></div></section><section class="preview"><div class="between" style="margin-bottom:12px"><h2>Page preview</h2><span class="pill">Preview · '+lang.toUpperCase()+'</span></div><div class="box sample" id="preview"></div><div class="tip" id="explain"></div></section></div><div class="bottom between"><div>'+B('cancel','Cancel','','ghost')+(ed.id?B('archive',ed.status==='Archived'?'Move to drafts':'Archive','archive','ghost'):'')+'</div><div class="group">'+B('save','Save draft','file-pen-line')+B('publish','Publish in demo','check','green')+'</div><div id="error" role="alert" class="error"></div></div>';
  document.querySelectorAll('[data-field]').forEach(el=>{el.oninput=()=>{let key=el.dataset.field;ed[key]=el.value;dirty=true;revised(key);
  $('#error').textContent='';update()}});
+ if(ed.id&&['event','news','photo','letter','doc'].includes(k)){
+ const buttons=document.createElement('div');buttons.className='tasks'
+ buttons.innerHTML=B('duplicate:'+ed.id,'Copy saved entry','files')+(k!=='news'&&ed.status==='Published'?B('announce:'+ed.id,'Prepare news draft','newspaper'):'')
+ $('#explain').after(buttons)
+ }
  $('#upload').onchange=e=>fileUpload(e.target,doc);update();reviewUI()
 }
 function update(){
+ stepsForEntry();
  $('#fileInfo').innerHTML=ed.photo||ed.file?esc(ed.filename||'Sample image')+' '+B('remove','Remove','x','ghost'):'';
  $('#preview').innerHTML=article(ed,lang);
  if(['page','news','event','memory','photo'].includes(ed.kind)){
@@ -300,7 +359,7 @@ function update(){
   part.oninput=()=>{
     ed[key]=selector==='h2'?part.innerText.replace(/[\r\n]+/g,' '):part.innerText;
     document.querySelector('[data-field="'+key+'"]').value=ed[key];
-    dirty=true;revised(key);$('#error').textContent='';
+    dirty=true;revised(key);stepsForEntry();$('#error').textContent='';
   }
  }
 }
@@ -351,7 +410,7 @@ function commit(status){
  if(!can(ed.kind)||loading)return;
  let before=records.find(r=>r.id===ed.id),after={...ed,id:ed.id||++serial,by:role,status};
  if(status==='Draft'&&before?.status==='Published')after.published=before;
- if(status!=='Draft')delete after.published;
+ if(status!=='Draft'||before?.status==='Archived')delete after.published;
  historyLog.unshift({before,after,action:status,time:new Date().toLocaleString()});
  records=[after,...records.filter(r=>r.id!==after.id)];
  dirty=false;ed=null;$('#pop').close();writeState();go(after.kind);toast(status+' · '+storageLabel())
@@ -389,6 +448,7 @@ document.addEventListener('click',e=>{
  case 'menu':document.body.classList.add('menu');break;
  case 'go':go(v);break;
  case 'guide':guide();break;
+ case 'duplicate':case 'announce':reuseEntry(v,action==='announce');break;
  case 'storage':keep();break;
  case 'retain':if(retain){clearLocal();toast('Session mode. No new saves to this browser.')}else{retain=true;writeState();toast('Browser storage enabled on this device.')};$('#storage').innerHTML=I('save')+storageLabel();d.close();break;
  case 'filter':go('all');statusFilter=v;$('#filter').value=v;list();break;
@@ -397,6 +457,22 @@ document.addEventListener('click',e=>{
  case 'checkRoll':review($('#pasteRoll').value,true);break;
  case 'template':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+exampleCSV],{type:'text/csv'}));a.download='SUPRAD_Sample_Archive.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);break}
  case 'importNow':importNow();break;
+ case 'exportRoll':{
+  if(!can('memory'))return
+  const rows=records.map(r=>r.status==='Draft'&&r.published?r.published:r).filter(r=>r.kind==='memory'&&r.status==='Published').sort((a,b)=>a.en.localeCompare(b.en,'en-CA'))
+  if(!rows.length){toast('No published practice records to export.');break}
+  const quote=v=>{
+   let value=String(v??'').replace(/[\r\n\t]/g,' ').trim()
+   if(/^[=+@-]/.test(value))value="'"+value
+   return '"'+value.replaceAll('"','""')+'"'
+  }
+  const data=['Name,Year',...rows.map(r=>quote(r.en)+','+quote(rollYear(r)))].join('\r\n')
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob(['\uFEFF'+data],{type:'text/csv;charset=utf-8'}))
+  link.download='SUPRAD-Practice-Remembrance.csv';link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+  break
+ }
  case 'create':modal('Create new content','<p>Choose what you want to add.</p>'+allowed().map(k=>B('new:'+k,kinds[k][2],kinds[k][1])).join(''));break;
  case 'new':d.close();start(v);break;
  case 'edit':{let r=records.find(r=>r.id===+v);if(r)start(r.kind,r);break}
@@ -409,7 +485,13 @@ document.addEventListener('click',e=>{
  case 'save':save(false);break;
  case 'confirmPublish':commit('Published');break;
  case 'confirmSave':commit('Draft');break;
- case 'archive':if(confirm('Change the status of this entry in the demo?'))commit(ed.status==='Archived'?'Draft':'Archived');break;
+ case 'archive':{
+ const old=records.find(r=>r.id===ed.id)
+ if(!old||!can(old.kind)||loading)break
+ const restore=old.status==='Archived'
+ if(confirm((restore?'Return this saved entry to drafts?':'Archive this saved entry and remove it from the sample site?')+(dirty?' Unsaved edits will be discarded.':''))){ed={...old};commit(restore?'Draft':'Archived')}
+ break
+ }
  case 'restore':{let h=historyLog[+v];if(h.before&&can(h.before.kind)&&confirm('Restore the earlier version of '+h.before.en+'?')){ed={...h.before};commit(ed.status)}break}
  case 'reset':if(confirm('Delete this demo’s saved changes in this browser and restore the original sample data?')){clearLocal();attachments=[];ed=null;dirty=false;seed();season=months[new Date().getMonth()];go('home')}break;
  }
